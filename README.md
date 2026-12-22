@@ -9,7 +9,7 @@ The source of my resume website. It is plain HTML with no build step: a push to 
 | The picture shown when the link is shared | Replace `og.png` (1200 × 630). |
 | The icon in the browser tab | Replace `icon.svg`, `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px). |
 
-To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+To see it on your own computer, run `python3 -m http.server --bind 127.0.0.1` in this folder and open http://localhost:8000.
 
 ## The hills on the first screen
 
