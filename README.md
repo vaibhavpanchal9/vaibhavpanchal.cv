@@ -1,0 +1,17 @@
+# vaibhavpanchal.cv
+
+The source of my resume website. It is plain HTML with no build step: a push to `main` is a new version of the site.
+
+| To change | Do this |
+|---|---|
+| Any text | Edit `index.html`. Each section starts with a comment such as `Projects` or `Background`. |
+| The resume PDF | Replace `Vaibhav-Panchal-Resume.pdf` and keep the same file name. |
+| The picture shown when the link is shared | Replace `og.png` (1200 × 630). |
+
+To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## The hills on the first screen
+
+They are the live forecast of [pune-aqi](https://github.com/vaibhavpanchal9/pune-aqi). The far hill is the top of the 80% range, the middle one the forecast, and the near one the bottom of the range. The sky follows the real height of the sun over Pune at each hour. The page draws a saved copy first and swaps in the live forecast when the API answers. If the API is asleep or down, the saved copy stays and says its date.
+
+The typeface is Anek Latin by Ek Type, under the SIL Open Font License (`fonts/OFL.txt`).

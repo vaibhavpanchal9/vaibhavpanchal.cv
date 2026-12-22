@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaibhav Panchal</title>
+<meta name="description" content="Vaibhav Panchal, final-year engineering student at VIT Pune. Data pipelines, forecasting models and developer tools in Python, with live projects and a resume.">
+<link rel="canonical" href="https://vaibhavpanchal.cv/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaibhavpanchal.cv/">
+<meta property="og:title" content="Vaibhav Panchal">
+<meta property="og:description" content="Data pipelines, forecasting models and developer tools in Python. Final-year engineering student, VIT Pune.">
+<meta property="og:image" content="https://vaibhavpanchal.cv/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vaibhav Panchal","url":"https://vaibhavpanchal.cv/","email":"mailto:vaibhavpanchal9990@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"},"sameAs":["https://github.com/vaibhavpanchal9","https://www.linkedin.com/in/vaibhavpanchal0009","https://leetcode.com/u/vaibhavpanchal99/"]}
+</script>
+<style>
+/* ---------- type and colour ---------- */
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-rupee.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+20B9}
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#ffffff,#1b0e16);
+  --ink:light-dark(#2a1621,#f7ecf0);
+  --soft:light-dark(#6b5561,#c4adb8);
+  --line:light-dark(#e2d8dd,#46323d);
+  --link:light-dark(#b53a23,#ff9a7a);
+  --hill:#2a1621;      /* the nearest hill, and the ground under it */
+  --day:#236e9c;       /* the page's three sky fields: afternoon, dusk, night */
+  --dusk:#c2402a;
+  --night:#1c2550;
+  --lamp:#ffc27a;
+  --gut:max(20px,5vw,calc((100vw - 1280px)/2));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:700;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:clamp(27px,3vw,42px)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:2px}
+.nb{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:#fff;color:var(--hill);padding:10px 16px}
+.skip:focus{top:12px}
+section{padding-block:clamp(64px,9vw,132px)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding-inline:var(--gut);color:#fff;transition:background-color .25s,color .25s}
+.bar .me{font-weight:700;font-stretch:115%;text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .25s}
+.bar ul{display:flex;gap:clamp(14px,2.4vw,34px);margin:0;padding:0;list-style:none}
+.bar li a{display:flex;align-items:center;height:44px;text-decoration:none;box-shadow:inset 0 0 0 transparent;font-weight:500}
+.bar li a:hover,.bar li a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+.bar.solid{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.bar.solid .me{opacity:1;visibility:visible}
+
+/* ---------- first screen: the hills are the forecast ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:max(660px,min(100svh,1040px));background:linear-gradient(90deg,#3b84ac,#c9533f 12%,#1f2a4a 26%,#1f2a4a 60%,#c9533f 72%,#3b84ac 88%);color:#fff;isolation:isolate;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#sky{z-index:0}
+#hills{z-index:2}
+#hills text{font:500 15px "Anek Latin",sans-serif;fill:#fff}
+#hills .big{font-size:22px;font-weight:700;font-stretch:115%}
+#hills .tick{fill:#d9c6cf}
+#hills .pill{fill:var(--hill);font-weight:700}
+h1{position:relative;z-index:1;margin:clamp(76px,10.5svh,112px) 0 0 calc(var(--gut) - .05em);font-size:min(13.6vw,23.5svh,236px);font-weight:800;line-height:.8;letter-spacing:-.035em;text-wrap:nowrap}
+h1 span{display:block;width:max-content}
+.scrub{position:absolute;left:0;right:0;z-index:3;display:block}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
+.scrub input::-moz-range-thumb{width:1px;height:100%;border:0}
+.scrub:has(:focus-visible){outline:3px solid #fff;outline-offset:-8px}
+.foot{position:relative;z-index:4;margin-top:auto;padding:18px var(--gut) clamp(30px,5vh,56px);background:var(--hill);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,7vw,110px);align-items:end}
+.foot .intro{font-size:clamp(20px,1.85vw,26px);line-height:1.38;max-width:35em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#fff;color:var(--hill);font-weight:600;text-decoration:none;border:2px solid #fff;border-radius:4px;cursor:pointer;font-size:17px;font-family:inherit}
+.btn:hover{background:var(--lamp);border-color:var(--lamp);color:var(--hill)}
+.btn.ghost{background:none;color:#fff}
+.btn.ghost:hover{background:#fff;border-color:#fff;color:var(--hill)}
+.key{font-size:16px;line-height:1.5;color:#e6d6dd;max-width:30em}
+.key b{color:#fff;font-weight:600}
+.key p+p{margin-top:8px}
+
+/* ---------- about ---------- */
+.about{background:var(--hill);color:#fff;padding-inline:var(--gut);padding-top:clamp(40px,6vw,88px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 40px}
+.about div{font-size:clamp(20px,2.1vw,28px);line-height:1.45;max-width:33em}
+.about p+p{margin-top:1em}
+
+/* ---------- projects ---------- */
+.projects{padding-bottom:clamp(40px,6vw,80px)}
+.projects>h2,.projects>.lead{margin-inline:var(--gut)}
+.lead{margin-top:14px;color:var(--soft);font-size:19px;max-width:36em}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(36px,5vw,64px)}
+.proj>div{padding:clamp(20px,3.2vw,48px) clamp(28px,5vw,84px) clamp(20px,3.2vw,48px) var(--gut)}
+.proj+.proj{margin-top:clamp(28px,3vw,40px)}
+.one{margin-top:14px;font-size:clamp(19px,1.6vw,22px);line-height:1.4;font-weight:500}
+.meta{margin-top:12px;color:var(--soft)}
+.proj ul{margin:20px 0 0;padding:0;list-style:none}
+.proj li{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-weight:600}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--link)}
+.tools{color:var(--soft);font-size:16px}
+.proj ul+.tools{margin-top:22px}
+.proj figure{margin:0;padding:clamp(32px,4.4vw,76px) var(--gut) clamp(32px,4.4vw,76px) clamp(24px,4.4vw,76px);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.proj figcaption b{display:block;font-size:clamp(23px,2.3vw,33px);line-height:1.15;font-weight:700;font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
+.proj figcaption span{display:block;margin-top:12px;font-size:17px;line-height:1.5;max-width:33em}
+.f-day{background:var(--day)}.f-dusk{background:var(--dusk)}.f-night{background:var(--night)}
+
+.bars{margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
+.proj .bars li{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:17px}
+.bars i{grid-column:1/-1;display:block;height:16px;width:calc(var(--v)/13.63*100%);background:#fff;opacity:.48}
+.bars .win{font-weight:700}
+.bars .win i{opacity:1}
+
+.sq{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,.5vw,7px)}
+.sq i{aspect-ratio:1;border:2px solid #ffffffa6}
+.sq i.on{background:#fff;border-color:#fff}
+.two{display:grid;gap:22px;margin-top:clamp(24px,2.6vw,36px)}
+.two p{font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.3}
+.f-night .sq i{border:0;background:#5b679f}
+.f-night .sq .on{background:#fff}
+.f-night .sq .gap{background:none;border:3px solid var(--lamp)}
+.note{margin-top:20px;font-size:16px;line-height:1.45;max-width:34em}
+
+/* ---------- skills ---------- */
+.skills{padding-inline:var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px);border-top:1px solid var(--line)}
+.skills>div{align-self:start;position:sticky;top:104px}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.3}
+thead th{vertical-align:bottom;font-weight:600;font-size:15px;padding:0 4px 12px;text-align:center;width:17%}
+thead td{width:auto}
+tbody th{text-align:left;font-weight:500;padding:9px 8px 9px 0}
+tbody td{text-align:center;padding:9px 4px}
+tbody tr{border-top:1px solid var(--line)}
+tbody .grp th{padding:26px 0 8px;font-weight:700;font-stretch:115%;font-size:19px}
+tbody tr:not(.grp):hover{background:light-dark(#fbf3f0,#2a1822)}
+td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--link);font-size:0;vertical-align:middle}
+.also{margin-top:22px;color:var(--soft)}
+
+/* ---------- background ---------- */
+.back{padding-inline:var(--gut);border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,52px)}
+.cols h3{font-size:clamp(21px,1.8vw,25px);padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.cols article{padding-block:18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:2px 16px}
+.cols time{color:var(--soft);line-height:1.45;padding-top:.08em}
+.cols b{font-weight:600;display:block;font-size:18px;line-height:1.4}
+
+/* ---------- contact ---------- */
+.contact{position:relative;background:var(--dusk);color:#fff;padding:clamp(64px,8vw,116px) var(--gut) clamp(150px,17vw,230px);overflow:hidden}
+.contact h2{max-width:15em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(24px,3vw,40px)}
+.mail>a{font-size:clamp(19px,3.5vw,46px);font-weight:600;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact ul{display:flex;flex-wrap:wrap;gap:0 32px;margin:26px 0 0;padding:0;list-style:none;font-size:19px;font-weight:600}
+.contact li a{display:inline-flex;align-items:center;min-height:48px}
+.contact svg{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(90px,11vw,150px);display:block}
+.contact .btn:hover{background:var(--lamp)}
+.contact :focus-visible,.foot :focus-visible,.bar:not(.solid) :focus-visible{outline-color:#fff}
+footer{background:var(--hill);color:#d9c6cf;padding:22px var(--gut) 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:16px}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+footer p{display:flex;align-items:center}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:900px){
+  .proj,.skills,.about,.cols{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:minmax(0,1fr);align-items:start}
+  .proj>div{padding-right:var(--gut);padding-block:0 28px}
+  .proj figure{padding-inline:var(--gut)}
+  .skills>div{position:static}
+}
+@media(max-width:560px){
+  .bar{padding-inline:16px;gap:10px}
+  .bar .me{display:none}
+  .bar ul{width:100%;justify-content:space-between;gap:8px;font-size:16px}
+  .hero{min-height:0}
+  h1{font-size:20.4vw;margin-top:80px}
+  .foot{margin-top:290px;padding-top:14px}
+  .acts .btn{flex:1;justify-content:center;padding-inline:12px}
+  .key{font-size:15.5px}
+  thead th{padding-inline:2px;width:22%}
+  .cols article{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.bar,.scrub,.acts,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.proj figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="bar" aria-label="Main">
+  <a class="me" href="#top">Vaibhav Panchal</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ First screen ============ -->
+<header class="hero" id="top">
+  <svg id="sky" aria-hidden="true"></svg>
+  <h1><span>Vaibhav</span> <span>Panchal</span></h1>
+  <svg id="hills" aria-hidden="true"></svg>
+  <label class="scrub"><span class="vh">Move through the hours of the air forecast</span><input type="range" id="hour" min="0" max="21" step="1" value="15"></label>
+  <div class="foot">
+    <div>
+      <p class="intro">Final-year engineering student at VIT Pune, graduating in May 2027. I build data pipelines, forecasting models and developer tools in Python, and I keep them running.</p>
+      <p class="acts"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="Vaibhav-Panchal-Resume.pdf">Resume PDF</a></p>
+    </div>
+    <div class="key">
+      <p><b>The hills are a forecast.</b> They show fine dust in Pune’s air (PM2.5, in µg/m³), hour by hour, from a model I built and run. Move across them to read an hour.</p>
+      <p id="status" role="status">This is a saved copy from 22 December 2026.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ About ============ -->
+<section class="about" id="about">
+  <h2>About</h2>
+  <div>
+    <p>Most of my projects start with a question I can test. Will a simple model beat a complicated one? Which of these 134 changes will break someone’s code? Why does this one log line look wrong?</p>
+    <p>I decide how I’ll judge the answer before I look at it, and I write down where my work loses as well as where it wins.</p>
+  </div>
+</section>
+
+<!-- ============ Projects ============ -->
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+  <p class="lead">Three projects, each with a picture of what I found.</p>
+
+  <article class="proj">
+    <div>
+      <h3>Pune-AQI</h3>
+      <p class="one">Forecasts Pune’s air a day ahead, every hour, with nobody at the keyboard.</p>
+      <p class="meta">October to November 2026, and running live since. Solo project.</p>
+      <ul>
+        <li>Collects hourly PM2.5 from 13 reference-grade stations: 155,000+ readings since February 2025, unattended since 26 October 2026.</li>
+        <li>Stores each forecast before its hour arrives and scores it when the real reading comes in. The running record is public.</li>
+        <li>Runs 180+ automated tests on every code push, 35 of them against a real PostgreSQL database.</li>
+        <li>Still misses sudden spikes. On the morning after Diwali it said 77 and the station read 285.</li>
+      </ul>
+      <p class="links"><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://pune-aqi-api.onrender.com/docs">API</a><a href="https://github.com/vaibhavpanchal9/pune-aqi">Code</a></p>
+      <p class="tools">Python, PostgreSQL, FastAPI, scikit-learn, Docker, GitHub Actions</p>
+    </div>
+    <figure class="f-day">
+      <figcaption><b>A straight-line model beat the fancier ones</b><span>Average error over 48 weeks the models had never seen, in µg/m³. Shorter is better.</span></figcaption>
+      <ol class="bars">
+        <li class="win" style="--v:8.91"><span>Ridge regression, the one running</span><span>8.91</span><i></i></li>
+        <li style="--v:9.61"><span>“Same as now”, the yardstick</span><span>9.61</span><i></i></li>
+        <li style="--v:9.73"><span>Best gradient boosting</span><span>9.73</span><i></i></li>
+        <li style="--v:11.01"><span>Mean of the last 24 hours</span><span>11.01</span><i></i></li>
+        <li style="--v:13.63"><span>Same hour last week</span><span>13.63</span><i></i></li>
+      </ol>
+    </figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>BreakRank</h3>
+      <p class="one">Shows which breaking changes in a Python library upgrade matter to real code.</p>
+      <p class="meta">August 2026 to now. Final-year project, team of two: I built the data pipeline, the ranking and the command-line fixer; my teammate built the API and the website.</p>
+      <ul>
+        <li>Compared 3,204 releases of 351 popular packages (21,452 API changes) and scanned about 1,500 packages to learn which names real code uses.</li>
+        <li>Set the pass mark before testing a machine-learned ranking. It fell short, so a one-line rule ships. The rule beat ranking by popularity on all 13 test dates, by 2.5 to 4.8 times.</li>
+        <li>Wrote breakrank-fix, an offline tool that finds the lines an upgrade affects and proposes edits as a diff. In 230 calls checked by hand, it named the right function every time.</li>
+      </ul>
+      <p class="links"><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank">Code</a></p>
+      <p class="tools">Python, LibCST, griffe, LightGBM, PostgreSQL, SQLite, pytest</p>
+    </div>
+    <figure class="f-dusk">
+      <figcaption><b>scikit-learn 1.6.0 changed 59 things. Nine touch names that other packages use.</b><span>Each square is one change and the filled ones are in use. BreakRank puts all nine in the first group.</span></figcaption>
+      <div class="two">
+        <div><p>First in its order: 24 changes</p><div class="sq" style="--n:12" data-sq=".X.XX.X.........XX..XXX."></div></div>
+        <div><p>After that: 35 changes</p><div class="sq" style="--n:12" data-sq="..................................."></div></div>
+      </div>
+    </figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>GitHub Issues to PostgreSQL</h3>
+      <p class="one">Copies a repository’s issues into a database, then fetches only what changed.</p>
+      <p class="meta">October 2026.</p>
+      <ul>
+        <li>Loaded 1,810 records in 19 paged requests on the first run. After that it asks only for changes, and running it twice leaves no duplicates.</li>
+        <li>Logs every run, and keeps any record that fails its checks, with the reason, instead of dropping it.</li>
+        <li>One odd log line led me to a bug that was silently skipping data. I redesigned the checkpoint and added a command that checks every record against the source.</li>
+      </ul>
+      <p class="tools">Python, PostgreSQL, SQL, REST APIs, psycopg</p>
+    </div>
+    <figure class="f-night">
+      <figcaption><b>The checkpoint had jumped nearly four days ahead</b><span>GitHub had sorted one record by an older time than it showed. My pipeline trusted the time it showed, so the next run would have started too late.</span></figcaption>
+      <div class="two">
+        <div><p>What the next run should fetch</p><div class="sq" style="--n:14" data-sq="......XXXXXXXX"></div></div>
+        <div><p>What the bug would have fetched</p><div class="sq" style="--n:14" data-sq="......ooooXXXX"></div></div>
+      </div>
+      <p class="note">A sketch: each block is a day. Dim days were already loaded, and the four in outline would have been missed.</p>
+    </figure>
+  </article>
+</section>
+
+<!-- ============ Skills ============ -->
+<section class="skills" id="skills">
+  <div>
+    <h2>Skills, and where I used them</h2>
+    <p class="lead">A dot means I used it in that project.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><td></td><th scope="col">Pune-AQI</th><th scope="col">BreakRank</th><th scope="col">GitHub Issues</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th colspan="4" scope="colgroup">Languages</th></tr>
+        <tr><th scope="row">Python</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
+        <tr><th scope="row">SQL</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
+        <tr><th scope="row">JavaScript</th><td><i>Yes</i></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Data and machine learning</th></tr>
+        <tr><th scope="row">PostgreSQL</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
+        <tr><th scope="row">SQLite</th><td></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">pandas, NumPy</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">scikit-learn</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">LightGBM</th><td></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">Testing on time-based splits</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Backend</th></tr>
+        <tr><th scope="row">REST APIs</th><td><i>Yes</i></td><td></td><td><i>Yes</i></td></tr>
+        <tr><th scope="row">FastAPI</th><td><i>Yes</i></td><td></td><td></td></tr>
+        <tr><th scope="row">Docker</th><td><i>Yes</i></td><td></td><td></td></tr>
+        <tr class="grp"><th colspan="4" scope="colgroup">Testing and tooling</th></tr>
+        <tr><th scope="row">pytest</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">GitHub Actions</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
+        <tr><th scope="row">Code analysis (AST, LibCST, griffe)</th><td></td><td><i>Yes</i></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="also">Also Java, C, MySQL, TensorFlow, OpenCV, Next.js, Linux and Git.</p>
+  </div>
+</section>
+
+<!-- ============ Background ============ -->
+<section class="back" id="background">
+  <h2>Background</h2>
+  <div class="cols">
+    <div>
+      <h3>Education</h3>
+      <article><time>Sept&nbsp;2023 to May&nbsp;2027</time><div><b>B.Tech, Electronics and Telecommunication Engineering</b>Vishwakarma Institute of Technology, Pune. CGPA 8.61 out of 10, up to semester 6. Coursework in data structures and algorithms, databases, operating systems, computer networks and AI/ML.</div></article>
+    </div>
+    <div>
+      <h3>Leadership</h3>
+      <article><time>June&nbsp;2025 to May&nbsp;2026</time><div><b>Finance Head, IEEE Student Branch, VIT Pune</b>Ran a yearly budget of about ₹6 lakh for technical events: vendor payments and expense reconciliation.</div></article>
+      <article><time>June&nbsp;2024 to May&nbsp;2025</time><div><b>Finance Coordinator</b>The same branch, a year earlier.</div></article>
+    </div>
+    <div>
+      <h3>Awards</h3>
+      <article><time>2025</time><div><b>Winner, Smart India Hackathon, VIT Pune internal round</b>One of 50 winning teams from 900+ entries, with CityZen, a community app built by five of us.</div></article>
+    </div>
+    <div>
+      <h3>Certificates</h3>
+      <article><time>April 2026</time><div><b><a href="https://coursera.org/verify/professional-cert/XLZ43A5982H0">IBM Full Stack Software Developer</a></b>Professional Certificate, Coursera</div></article>
+      <article><time>October 2025</time><div><b><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=0D0FF809EED01243CC8390B56C09A7FD0EB375BE579740A8764CBA0DFA828948">Oracle Cloud Infrastructure 2025 AI Foundations Associate</a></b>Oracle</div></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Contact ============ -->
+<section class="contact" id="contact">
+  <h2>I’m looking for a <span class="nb">full-time</span> role in software or machine learning engineering.</h2>
+  <p class="mail"><a href="mailto:vaibhavpanchal9990@gmail.com" id="mail">vaibhavpanchal9990@gmail.com</a><button class="btn" type="button" id="copy">Copy email</button></p>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/vaibhavpanchal0009">LinkedIn</a></li>
+    <li><a href="https://github.com/vaibhavpanchal9">GitHub</a></li>
+    <li><a href="https://leetcode.com/u/vaibhavpanchal99/">LeetCode</a></li>
+    <li><a href="Vaibhav-Panchal-Resume.pdf">Resume PDF</a></li>
+  </ul>
+  <svg id="last" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 160 100"></svg>
+</section>
+<footer><p>© 2026 Vaibhav Panchal, Pune</p><a href="#top">Back to top</a></footer>
+
+<script>
+{
+/* ---------- small things ---------- */
+const $=s=>document.querySelector(s);
+for(const el of document.querySelectorAll('[data-sq]'))el.innerHTML=[...el.dataset.sq].map(c=>`<i class="${{X:'on',o:'gap'}[c]||''}"></i>`).join('');
+
+$('#copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText($('#mail').textContent);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren($('#mail'));b.textContent='Selected, now copy'}
+  setTimeout(()=>b.textContent='Copy email',2400);
+});
+
+const bar=$('.bar'),links=[...document.querySelectorAll('.bar li a')];
+const onScroll=()=>{
+  bar.classList.toggle('solid',scrollY>$('.hero').offsetHeight-64);
+  const seen=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();
+  links.forEach(a=>a===seen?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+};
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- the forecast ----------
+   The page first draws a saved copy, then asks the live API (free hosting, so the
+   first answer can take up to a minute) and redraws. Each row: hour, forecast, low, high. */
+const API='https://pune-aqi-api.onrender.com/forecast';
+const SAVED={at:'2026-12-22T10:04:32Z',from:'2026-12-22T10:30:00Z',rows:[
+  [55.8,41.7,79],[53.9,40.3,76.3],[60.3,45.1,85.4],[58.3,43.6,82.5],[62.2,46.5,88],[62.8,47,89],[65.5,48.9,92.7],[71.5,53.4,101.2],
+  [84.6,63.2,119.8],[85.6,64,121.2],[83.2,62.2,117.8],[81.7,61.1,115.7],[78.3,58.5,110.9],[78.4,58.6,111],[77.8,58.2,110.2],[78.8,58.9,111.5],
+  [76.1,56.8,107.7],[77.8,58.1,110.1],[85.2,63.6,120.5],[86.6,64.7,122.5],[80.2,59.9,113.5],[76.1,56.8,107.7]]};
+
+const TZ='Asia/Kolkata',N=160,hero=$('.hero'),h1=$('h1'),foot=$('.foot'),sky=$('#sky'),hills=$('#hills'),hour=$('#hour'),scrub=$('.scrub');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=c=>`rgb(${c.map(Math.round)})`,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const INK=hex('#2a1621');
+const clock=ms=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:TZ}).format(ms);return h===0?'midnight':h===12?'noon':(h%12)+(h<12?' am':' pm')};
+const day=ms=>new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:TZ}).format(ms);
+const exact=ms=>new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}).format(ms).toLowerCase();
+
+/* Height of the sun over Pashan, Pune, in degrees: it colours the sky for each hour. */
+function sunAt(ms){
+  const r=Math.PI/180,d=ms/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r;
+  const dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),ha=(280.46062+360.98564737*d+73.8)*r-ra,p=18.54*r;
+  return Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(ha))/r;
+}
+const ramp=list=>{const L=list.map(([a,h])=>[a,hex(h)]);return a=>{let i=1;while(i<L.length-1&&a>L[i][0])i++;const[p,c]=L[i-1],[q,e]=L[i];return mix(c,e,clamp((a-p)/(q-p),0,1))}};
+const above=ramp([[-60,'#131b38'],[-26,'#18224a'],[-12,'#2b2c5a'],[0,'#4a4a78'],[12,'#35709c'],[30,'#1f719f'],[60,'#1b6a98']]); // overhead
+const along=ramp([[-60,'#232c52'],[-24,'#2c3059'],[-12,'#6d3d5a'],[-3,'#c4543f'],[5,'#d3764f'],[16,'#7d93a3'],[32,'#4b93b6'],[60,'#3f8bb2']]); // on the horizon
+
+/* A smooth line through the hourly points that never overshoots them. */
+function curve(x,y){
+  const n=x.length,h=[],s=[],m=[];
+  for(let i=0;i<n-1;i++){h[i]=x[i+1]-x[i];s[i]=(y[i+1]-y[i])/h[i]}
+  m[0]=s[0];m[n-1]=s[n-2];
+  for(let i=1;i<n-1;i++)m[i]=s[i-1]*s[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/s[i-1]+(h[i]+2*h[i-1])/s[i]);
+  return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const u=(t-x[i])/h[i],v=1-u;return y[i]*(1+2*u)*v*v+m[i]*h[i]*u*v*v+y[i+1]*u*u*(3-2*u)-m[i+1]*h[i]*u*u*v};
+}
+
+let busy=false,air=null,W=0,H=0,base=0,k=1,nameR=0,cur=null,anim=0;
+const stars=Array.from({length:110},(_,i)=>{const f=s=>{const v=Math.sin((i+1)*s)*43758.5453;return v-Math.floor(v)};return[f(12.9898),f(78.233),f(37.719)]});
+
+function read(rows){ // rows: [ms, mid, low, high]
+  const t=rows.map(r=>r[0]),t0=t[0],t1=t[t.length-1],at=j=>curve(t,rows.map(r=>r[j])),f=[at(3),at(1),at(2)];
+  const grid=f.map(g=>Array.from({length:N+1},(_,i)=>g(t0+(t1-t0)*i/N)));
+  const sky=[above,along].map(f=>Array.from({length:49},(_,i)=>f(sunAt(t0+(t1-t0)*i/48))));
+  const lows=[];for(let i=1,p=sunAt(t0);i<=400;i++){const q=sunAt(t0+(t1-t0)*i/400);if(p<0!==q<0)lows.push(i/400);p=q}
+  return{rows,t0,t1,grid,sky,lows,mean:rows.reduce((s,r)=>s+r[1],0)/rows.length};
+}
+
+function fit(){
+  W=hero.clientWidth;H=hero.clientHeight;base=foot.offsetTop;
+  const F=parseFloat(getComputedStyle(h1).fontSize),line=h1.offsetTop+h1.offsetHeight-.05*F,left=h1.offsetLeft;
+  nameR=left+Math.max(...[...h1.children].map(s=>s.offsetWidth));
+  const under=left+h1.children[1].offsetWidth,up=air.grid[0];
+  let a=0,b=0;
+  up.forEach((v,i)=>{b=Math.max(b,v);if(i*W/N>left&&i*W/N<under)a=Math.max(a,v)});
+  k=Math.min((base-(line-.085*F))/Math.max(a,75),(base-(h1.offsetTop+.25*F))/b); // the far hill may cover the feet of the name, never more
+  scrub.style.top=line+'px';scrub.style.height=(base-line)+'px';
+}
+
+const stops=cols=>cols.map((c,i)=>`<stop offset="${(i/48*100).toFixed(2)}%" stop-color="${rgb(c)}"/>`).join('');
+const path=g=>{let s=`M0 ${base+40}`;for(let i=0;i<=N;i++)s+=`L${(i*W/N).toFixed(1)} ${(base-g[i]*k).toFixed(1)}`;return s+`L${W} ${base+40}Z`};
+
+function paintSky([up,low],lows){
+  sky.innerHTML=`<defs><linearGradient id="gs">${stops(up)}</linearGradient><linearGradient id="gl">${stops(low)}</linearGradient>
+    <linearGradient id="gv" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+    <mask id="mv"><rect width="${W}" height="${base}" fill="url(#gv)"/></mask>
+    <radialGradient id="gr"><stop offset="0" stop-color="#f08a54"/><stop offset=".22" stop-color="#d9633f" stop-opacity=".92"/><stop offset=".5" stop-color="#a8424c" stop-opacity=".58"/><stop offset="1" stop-color="#7d3a5a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gg"><stop offset="0" stop-color="#ffd9ad" stop-opacity=".7"/><stop offset="1" stop-color="#ffb98a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${base+40}" fill="url(#gs)"/><rect width="${W}" height="${base}" fill="url(#gl)" mask="url(#mv)"/>
+    ${stars.map(([x,y,r])=>{const o=clamp((-9-sunAt(air.t0+(air.t1-air.t0)*x))/12,0,1)*(.35+.65*r)*(1-y*.6);return o>.05?`<circle cx="${(x*W).toFixed(1)}" cy="${(y*base*.62).toFixed(1)}" r="${(.6+r*1.1).toFixed(1)}" fill="#fff" opacity="${o.toFixed(2)}"/>`:''}).join('')}
+    ${lows.map(x=>`<ellipse cx="${x*W}" cy="${base-air.grid[0][Math.round(x*N)]*k*.9}" rx="${Math.max(170,W*.19)}" ry="${base*.62}" fill="url(#gr)"/>`).join('')}
+    <g id="sun"><circle r="4.2" fill="url(#gg)"/><circle r="1" fill="#ffd0a0"/></g>`;
+}
+function paintHills(grid,low){
+  const haze=clamp(air.mean/210,.16,.5);
+  hills.innerHTML=`<defs><linearGradient id="gf">${stops(low.map(c=>mix(c,INK,.34)))}</linearGradient><linearGradient id="gm">${stops(low.map(c=>mix(c,INK,.64)))}</linearGradient>
+    <linearGradient id="gh" x2="0" y2="1"><stop offset="0" stop-color="#ffdcc6" stop-opacity="0"/><stop offset=".75" stop-color="#ffdcc6" stop-opacity="${haze}"/></linearGradient></defs>
+    <path d="${path(grid[0])}" fill="url(#gf)"/><path d="${path(grid[0])}" fill="url(#gh)"/>
+    <path d="${path(grid[1])}" fill="url(#gm)"/><path d="${path(grid[1])}" fill="url(#gh)" opacity=".7"/>
+    <path d="${path(grid[2])}" fill="#2a1621"/><g id="ticks"></g><g id="mark"></g>`;
+}
+
+function mark(){
+  const i=clamp(+hour.value,0,air.rows.length-1),[t,p,lo,hi]=air.rows[i],X=ms=>(ms-air.t0)/(air.t1-air.t0)*W,x=clamp(X(t),8,W-8),y=v=>base-v*k;
+  const end=x>W-190,tx=x+(end?-12:12),an=end?'end':'start',label=`${day(t)} ${clock(t)}`,pw=label.length*8.3+22,px=clamp(x,pw/2+8,W-pw/2-8);
+  const every=W<620?6:3;
+  $('#ticks').innerHTML=air.rows.map(([m])=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:TZ}).format(m),u=X(m);return h%every||u<34||u>W-34||Math.abs(u-px)<pw/2+34?'':`<text class="tick" x="${u.toFixed(1)}" y="${base-7}" text-anchor="middle">${clock(m)}</text>`}).join('');
+  $('#mark').innerHTML=`<path d="M${x} ${y(hi)}V${base-26}" stroke="#fff" stroke-width="2"/>
+    <circle cx="${x}" cy="${y(hi)}" r="4" fill="#fff"/><circle cx="${x}" cy="${y(p)}" r="7" fill="#fff"/><circle cx="${x}" cy="${y(lo)}" r="4" fill="#fff"/>
+    <text x="${tx}" y="${y(hi)+22}" text-anchor="${an}">likely below ${Math.round(hi)}</text>
+    <text class="big" x="${tx}" y="${y(p)+24}" text-anchor="${an}">${Math.round(p)}</text>
+    ${y(lo)+30<base-28?`<text x="${tx}" y="${y(lo)+22}" text-anchor="${an}">likely above ${Math.round(lo)}</text>`:''}
+    <rect x="${px-pw/2}" y="${base-28}" width="${pw}" height="28" rx="3" fill="#fff"/><text class="pill" x="${px}" y="${base-8}" text-anchor="middle">${label}</text>`;
+  const a=sunAt(t),r=clamp(W*.036,24,54),sy=y(hi)+r*.25-Math.sin(a*Math.PI/180)*Math.max(0,y(hi)-r-84),s=$('#sun');
+  s.setAttribute('transform',`translate(${x} ${sy}) scale(${r})`);s.style.display=a>-7?'':'none';
+  hour.setAttribute('aria-valuetext',`${label}: forecast ${Math.round(p)} micrograms per cubic metre, likely between ${Math.round(lo)} and ${Math.round(hi)}`);
+}
+
+/* Start on an hour when the sun is low, and to the right of the name if there is one. */
+function firstHour(){
+  let best=0,score=-1e9;
+  air.rows.forEach(([t],i)=>{
+    const a=sunAt(t),x=(t-air.t0)/(air.t1-air.t0)*W,s=-Math.min(45,Math.abs(a-2))-(x<nameR+60?(a>7?60:8):0)-(x<44||x>W-(W<700?44:150)?70:0);
+    if(s>score){score=s;best=i}
+  });
+  return best;
+}
+
+function show(rows,live){
+  const was=cur;air=read(rows);fit();
+  hour.max=rows.length-1;hour.value=firstHour();
+  const to=air,from=was||{grid:to.grid.map(g=>g.map(()=>0)),sky:to.sky},ms=was?900:1500,begin=performance.now();
+  cancelAnimationFrame(anim);if(!was){paintSky(to.sky,to.lows);$('#sun').style.display='none'}
+  const step=now=>{
+    const u=calm?1:clamp((now-begin)/ms,0,1),e=j=>{const v=clamp(u*1.25-j*.125,0,1);return 1-(1-v)**3};
+    cur={grid:to.grid.map((g,j)=>g.map((v,i)=>from.grid[j][i]+(v-from.grid[j][i])*e(j))),sky:was?to.sky.map((cs,j)=>cs.map((c,i)=>mix(from.sky[j][i],c,u))):to.sky};
+    if(was)paintSky(cur.sky,u<1?[]:to.lows);
+    paintHills(cur.grid,cur.sky[1]);busy=u<1;
+    if(u<1){anim=requestAnimationFrame(step);if(was)$('#sun').style.display='none'}else mark();
+  };
+  if(calm||document.hidden)step(begin+ms);else anim=requestAnimationFrame(step);
+  const g=air.grid[1],hiV=Math.max(...g);
+  $('#last').innerHTML=`<path d="M0 100${g.map((v,i)=>`L${i} ${(100-v/hiV*88).toFixed(1)}`).join('')}L160 100Z" fill="#2a1621"/>`;
+}
+
+const saved=SAVED.rows.map((r,i)=>[Date.parse(SAVED.from)+i*36e5,...r]);
+show(saved,false);
+const again=()=>{fit();if(busy){paintSky(cur.sky,air.lows);$('#sun').style.display='none';return}cur={grid:air.grid,sky:air.sky};paintSky(cur.sky,air.lows);paintHills(cur.grid,cur.sky[1]);mark()};
+let wide=innerWidth;const ro=new ResizeObserver(()=>{if(hero.clientWidth!==W||hero.clientHeight!==H)again()});ro.observe(hero);
+document.fonts?.ready.then(()=>{if(Math.abs(base-foot.offsetTop)>1||nameR<h1.children[0].offsetWidth)again()});
+hour.addEventListener('input',mark);
+scrub.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=air.t0+(air.t1-air.t0)*e.clientX/W;let b=0;air.rows.forEach((r,i)=>{if(Math.abs(r[0]-t)<Math.abs(air.rows[b][0]-t))b=i});if(b!==+hour.value){hour.value=b;mark()}});
+
+const stop=new AbortController();setTimeout(()=>stop.abort(),70000);
+fetch(API,{signal:stop.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+  const rows=(j.forecasts||[]).map(f=>[Date.parse(f.target_time),+f.point,+f.lower,+f.upper]).filter(r=>r.every(Number.isFinite)).sort((a,b)=>a[0]-b[0]);
+  if(rows.length<8)return;
+  show(rows,true);
+  const last=Math.max(...j.forecasts.map(f=>Date.parse(f.issued_at)).filter(Number.isFinite));
+  $('#status').textContent=`Live now: the next ${Math.round((air.t1-air.t0)/36e5)+1} hours, last updated at ${exact(last)} Pune time.`;
+}).catch(()=>{});
+onScroll();
+}
+</script>
+</body>
+</html>
