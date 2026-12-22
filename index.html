@@ -11,8 +11,13 @@
 <meta property="og:title" content="Vaibhav Panchal">
 <meta property="og:description" content="Data pipelines, forecasting models and developer tools in Python. Final-year engineering student, VIT Pune.">
 <meta property="og:image" content="https://vaibhavpanchal.cv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaibhav Panchal, above hills at sunrise">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Vaibhav Panchal","url":"https://vaibhavpanchal.cv/","email":"mailto:vaibhavpanchal9990@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"},"sameAs":["https://github.com/vaibhavpanchal9","https://www.linkedin.com/in/vaibhavpanchal0009","https://leetcode.com/u/vaibhavpanchal99/"]}
@@ -35,6 +40,9 @@
   --lamp:#ffc27a;
   --gut:max(20px,5vw,calc((100vw - 1280px)/2));
 }
+@supports not (color:light-dark(#fff,#000)){
+  :root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23}
+}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -46,6 +54,7 @@ h3{font-size:clamp(27px,3vw,42px)}
 p{margin:0;text-wrap:pretty}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 a:hover{text-decoration-thickness:2px}
+main:focus{outline:none}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:2px}
 .nb{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -63,12 +72,13 @@ section{padding-block:clamp(64px,9vw,132px)}
 .bar.solid .me{opacity:1;visibility:visible}
 
 /* ---------- first screen: the hills are the forecast ---------- */
-.hero{position:relative;display:flex;flex-direction:column;min-height:max(660px,min(100svh,1040px));background:linear-gradient(90deg,#3b84ac,#c9533f 12%,#1f2a4a 26%,#1f2a4a 60%,#c9533f 72%,#3b84ac 88%);color:#fff;isolation:isolate;overflow:hidden}
+.hero{position:relative;display:flex;flex-direction:column;min-height:max(660px,min(100svh,1040px));background:linear-gradient(#18224a,#2b2c5a 45%,#8f4453 70%,var(--hill));color:#fff;isolation:isolate;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #sky{z-index:0}
 #hills{z-index:2}
 #hills text{font:500 15px "Anek Latin",sans-serif;fill:#fff}
 #hills .big{font-size:22px;font-weight:700;font-stretch:115%}
+#mark text:not(.pill){stroke:#2a1621;stroke-opacity:.45;stroke-width:4px;stroke-linejoin:round} /* a soft dark edge, so the readings stay clear on a pale, hazy hill */
 #hills .tick{fill:#d9c6cf}
 #hills .pill{fill:var(--hill);font-weight:700}
 h1{position:relative;z-index:1;margin:clamp(76px,10.5svh,112px) 0 0 calc(var(--gut) - .05em);font-size:min(13.6vw,23.5svh,236px);font-weight:800;line-height:.8;letter-spacing:-.035em;text-wrap:nowrap}
@@ -137,19 +147,19 @@ table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.3}
 thead th{vertical-align:bottom;font-weight:600;font-size:15px;padding:0 4px 12px;text-align:center;width:17%}
 thead td{width:auto}
 tbody th{text-align:left;font-weight:500;padding:9px 8px 9px 0}
-tbody td{text-align:center;padding:9px 4px}
+tbody td{text-align:center;padding:9px 4px;font-size:0} /* Yes and No are there for screen readers */
 tbody tr{border-top:1px solid var(--line)}
 tbody .grp th{padding:26px 0 8px;font-weight:700;font-stretch:115%;font-size:19px}
 tbody tr:not(.grp):hover{background:light-dark(#fbf3f0,#2a1822)}
-td i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--link);font-size:0;vertical-align:middle}
+.yes::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--link);vertical-align:middle}
 .also{margin-top:22px;color:var(--soft)}
 
 /* ---------- background ---------- */
 .back{padding-inline:var(--gut);border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,52px)}
 .cols h3{font-size:clamp(21px,1.8vw,25px);padding-bottom:12px;border-bottom:3px solid var(--ink)}
-.cols article{padding-block:18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:2px 16px}
-.cols time{color:var(--soft);line-height:1.45;padding-top:.08em}
+.cols .item{padding-block:18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:2px 16px}
+.cols .when{color:var(--soft);line-height:1.45;padding-top:.08em}
 .cols b{font-weight:600;display:block;font-size:18px;line-height:1.4}
 
 /* ---------- contact ---------- */
@@ -184,10 +194,10 @@ footer p{display:flex;align-items:center}
   .acts .btn{flex:1;justify-content:center;padding-inline:12px}
   .key{font-size:15.5px}
   thead th{padding-inline:2px;width:22%}
-  .cols article{grid-template-columns:minmax(0,1fr)}
+  .cols .item{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.bar,.scrub,.acts,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.proj figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i{print-color-adjust:exact}}
+@media print{.bar,.scrub,.acts,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.proj figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i,.yes{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,h3{break-after:avoid}.bars i,.sq i.on,.f-night .sq .on{background:#2a1621}.sq i{border-color:#8a7480}.proj figure,.two>div,.cols .item,tr{break-inside:avoid}.mail .btn,footer a{display:none}}
 </style>
 </head>
 <body>
@@ -221,7 +231,7 @@ footer p{display:flex;align-items:center}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- ============ About ============ -->
 <section class="about" id="about">
   <h2>About</h2>
@@ -247,7 +257,7 @@ footer p{display:flex;align-items:center}
         <li>Runs 180+ automated tests on every code push, 35 of them against a real PostgreSQL database.</li>
         <li>Still misses sudden spikes. On the morning after Diwali it said 77 and the station read 285.</li>
       </ul>
-      <p class="links"><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://pune-aqi-api.onrender.com/docs">API</a><a href="https://github.com/vaibhavpanchal9/pune-aqi">Code</a></p>
+      <p class="links"><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://pune-aqi-api.onrender.com/docs">API</a><a href="https://github.com/vaibhavpanchal9/pune-aqi" aria-label="Code for Pune-AQI">Code</a></p>
       <p class="tools">Python, PostgreSQL, FastAPI, scikit-learn, Docker, GitHub Actions</p>
     </div>
     <figure class="f-day">
@@ -272,7 +282,7 @@ footer p{display:flex;align-items:center}
         <li>Set the pass mark before testing a machine-learned ranking. It fell short, so a one-line rule ships. The rule beat ranking by popularity on all 13 test dates, by 2.5 to 4.8 times.</li>
         <li>Wrote breakrank-fix, an offline tool that finds the lines an upgrade affects and proposes edits as a diff. In 230 calls checked by hand, it named the right function every time.</li>
       </ul>
-      <p class="links"><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank">Code</a></p>
+      <p class="links"><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank" aria-label="Code for BreakRank">Code</a></p>
       <p class="tools">Python, LibCST, griffe, LightGBM, PostgreSQL, SQLite, pytest</p>
     </div>
     <figure class="f-dusk">
@@ -317,25 +327,31 @@ footer p{display:flex;align-items:center}
     <table>
       <thead><tr><td></td><th scope="col">Pune-AQI</th><th scope="col">BreakRank</th><th scope="col">GitHub Issues</th></tr></thead>
       <tbody>
-        <tr class="grp"><th colspan="4" scope="colgroup">Languages</th></tr>
-        <tr><th scope="row">Python</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
-        <tr><th scope="row">SQL</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
-        <tr><th scope="row">JavaScript</th><td><i>Yes</i></td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="4" scope="colgroup">Data and machine learning</th></tr>
-        <tr><th scope="row">PostgreSQL</th><td><i>Yes</i></td><td><i>Yes</i></td><td><i>Yes</i></td></tr>
-        <tr><th scope="row">SQLite</th><td></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">pandas, NumPy</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">scikit-learn</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">LightGBM</th><td></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">Testing on time-based splits</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
-        <tr class="grp"><th colspan="4" scope="colgroup">Backend</th></tr>
-        <tr><th scope="row">REST APIs</th><td><i>Yes</i></td><td></td><td><i>Yes</i></td></tr>
-        <tr><th scope="row">FastAPI</th><td><i>Yes</i></td><td></td><td></td></tr>
-        <tr><th scope="row">Docker</th><td><i>Yes</i></td><td></td><td></td></tr>
-        <tr class="grp"><th colspan="4" scope="colgroup">Testing and tooling</th></tr>
-        <tr><th scope="row">pytest</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">GitHub Actions</th><td><i>Yes</i></td><td><i>Yes</i></td><td></td></tr>
-        <tr><th scope="row">Code analysis (AST, LibCST, griffe)</th><td></td><td><i>Yes</i></td><td></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Languages</th></tr>
+        <tr><th scope="row">Python</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">SQL</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">JavaScript</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Data and machine learning</th></tr>
+        <tr><th scope="row">PostgreSQL</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">SQLite</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">pandas, NumPy</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">scikit-learn</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">LightGBM</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">Testing on time-based splits</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Backend</th></tr>
+        <tr><th scope="row">REST APIs</th><td class="yes">Yes</td><td>No</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">FastAPI</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+        <tr><th scope="row">Docker</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Testing and tooling</th></tr>
+        <tr><th scope="row">pytest</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">GitHub Actions</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><th scope="row">Code analysis (AST, LibCST, griffe)</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
       </tbody>
     </table>
     <p class="also">Also Java, C, MySQL, TensorFlow, OpenCV, Next.js, Linux and Git.</p>
@@ -348,25 +364,24 @@ footer p{display:flex;align-items:center}
   <div class="cols">
     <div>
       <h3>Education</h3>
-      <article><time>Sept&nbsp;2023 to May&nbsp;2027</time><div><b>B.Tech, Electronics and Telecommunication Engineering</b>Vishwakarma Institute of Technology, Pune. CGPA 8.61 out of 10, up to semester 6. Coursework in data structures and algorithms, databases, operating systems, computer networks and AI/ML.</div></article>
+      <div class="item"><span class="when">Sept&nbsp;2023 to May&nbsp;2027</span><div><b>B.Tech, Electronics and Telecommunication Engineering</b>Vishwakarma Institute of Technology, Pune. CGPA 8.61 out of 10, up to semester 6. Coursework in data structures and algorithms, databases, operating systems, computer networks and AI/ML.</div></div>
     </div>
     <div>
       <h3>Leadership</h3>
-      <article><time>June&nbsp;2025 to May&nbsp;2026</time><div><b>Finance Head, IEEE Student Branch, VIT Pune</b>Ran a yearly budget of about ₹6 lakh for technical events: vendor payments and expense reconciliation.</div></article>
-      <article><time>June&nbsp;2024 to May&nbsp;2025</time><div><b>Finance Coordinator</b>The same branch, a year earlier.</div></article>
+      <div class="item"><span class="when">June&nbsp;2025 to May&nbsp;2026</span><div><b>Finance Head, IEEE Student Branch, VIT Pune</b>Ran a yearly budget of about ₹6 lakh for technical events: vendor payments and expense reconciliation.</div></div>
+      <div class="item"><span class="when">June&nbsp;2024 to May&nbsp;2025</span><div><b>Finance Coordinator</b>The same branch, a year earlier.</div></div>
     </div>
     <div>
       <h3>Awards</h3>
-      <article><time>2025</time><div><b>Winner, Smart India Hackathon, VIT Pune internal round</b>One of 50 winning teams from 900+ entries, with CityZen, a community app built by five of us.</div></article>
+      <div class="item"><span class="when">2025</span><div><b>Winner, Smart India Hackathon, VIT Pune internal round</b>One of 50 winning teams from 900+ entries, with CityZen, a community app built by five of us.</div></div>
     </div>
     <div>
       <h3>Certificates</h3>
-      <article><time>April 2026</time><div><b><a href="https://coursera.org/verify/professional-cert/XLZ43A5982H0">IBM Full Stack Software Developer</a></b>Professional Certificate, Coursera</div></article>
-      <article><time>October 2025</time><div><b><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=0D0FF809EED01243CC8390B56C09A7FD0EB375BE579740A8764CBA0DFA828948">Oracle Cloud Infrastructure 2025 AI Foundations Associate</a></b>Oracle</div></article>
+      <div class="item"><span class="when">April 2026</span><div><b><a href="https://coursera.org/verify/professional-cert/XLZ43A5982H0">IBM Full Stack Software Developer</a></b>Professional Certificate, Coursera</div></div>
+      <div class="item"><span class="when">October 2025</span><div><b><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=0D0FF809EED01243CC8390B56C09A7FD0EB375BE579740A8764CBA0DFA828948">Oracle Cloud Infrastructure 2025 AI Foundations Associate</a></b>Oracle</div></div>
     </div>
   </div>
 </section>
-</main>
 
 <!-- ============ Contact ============ -->
 <section class="contact" id="contact">
@@ -380,6 +395,8 @@ footer p{display:flex;align-items:center}
   </ul>
   <svg id="last" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 160 100"></svg>
 </section>
+</main>
+
 <footer><p>© 2026 Vaibhav Panchal, Pune</p><a href="#top">Back to top</a></footer>
 
 <script>
@@ -439,7 +456,7 @@ function curve(x,y){
   return t=>{let i=0;while(i<n-2&&t>x[i+1])i++;const u=(t-x[i])/h[i],v=1-u;return y[i]*(1+2*u)*v*v+m[i]*h[i]*u*v*v+y[i+1]*u*u*(3-2*u)-m[i+1]*h[i]*u*u*v};
 }
 
-let busy=false,air=null,W=0,H=0,base=0,k=1,nameR=0,cur=null,anim=0;
+let chosen=0,tight=false,busy=false,air=null,W=0,H=0,base=0,k=1,nameR=0,cur=null,anim=0;
 const stars=Array.from({length:110},(_,i)=>{const f=s=>{const v=Math.sin((i+1)*s)*43758.5453;return v-Math.floor(v)};return[f(12.9898),f(78.233),f(37.719)]});
 
 function read(rows){ // rows: [ms, mid, low, high]
@@ -459,6 +476,7 @@ function fit(){
   up.forEach((v,i)=>{b=Math.max(b,v);if(i*W/N>left&&i*W/N<under)a=Math.max(a,v)});
   k=Math.min((base-(line-.085*F))/Math.max(a,75),(base-(h1.offsetTop+.25*F))/b); // the far hill may cover the feet of the name, never more
   scrub.style.top=line+'px';scrub.style.height=(base-line)+'px';
+  tight=air.rows.some(r=>place(r).c>base-36); // low hills (clean monsoon air) or a short window: no room beside the marker, so the white label carries the numbers
 }
 
 const stops=cols=>cols.map((c,i)=>`<stop offset="${(i/48*100).toFixed(2)}%" stop-color="${rgb(c)}"/>`).join('');
@@ -484,20 +502,29 @@ function paintHills(grid,low){
     <path d="${path(grid[2])}" fill="#2a1621"/><g id="ticks"></g><g id="mark"></g>`;
 }
 
+const pen=document.createElement('canvas').getContext('2d'); // measures the white label
+const across=ms=>(ms-air.t0)/(air.t1-air.t0)*W;
+/* Where the three readings go: one under the other, on the side of the marker where they stay inside the far hill. */
+function place([t,p,lo,hi]){
+  const x=clamp(across(t),8,W-8),y=v=>base-v*k,side=d=>{
+    let edge=0;for(let u=12;u<126;u+=12)edge=Math.max(edge,base-air.grid[0][clamp(Math.round((x+d*u)/W*N),0,N)]*k);
+    const a=Math.max(y(hi)+22,edge+16),b=Math.max(y(p)+24,a+23);return{d,a,b,c:Math.max(y(lo)+22,b+20),off:x+d*130<0||x+d*130>W};
+  },r=side(1),l=side(-1);
+  return r.off||(!l.off&&l.a<r.a-4)?l:r;
+}
 function mark(){
-  const i=clamp(+hour.value,0,air.rows.length-1),[t,p,lo,hi]=air.rows[i],X=ms=>(ms-air.t0)/(air.t1-air.t0)*W,x=clamp(X(t),8,W-8),y=v=>base-v*k;
-  const end=x>W-190,tx=x+(end?-12:12),an=end?'end':'start',label=`${day(t)} ${clock(t)}`,pw=label.length*8.3+22,px=clamp(x,pw/2+8,W-pw/2-8);
+  const row=air.rows[clamp(+hour.value,0,air.rows.length-1)],[t,p,lo,hi]=row,[P,L,U]=[p,lo,hi].map(Math.round),x=clamp(across(t),8,W-8),y=v=>base-v*k,{d,a,b,c}=place(row);
+  const when=`${day(t)} ${clock(t)}`,label=tight?`${when}: ${P}, likely ${L} to ${U}`:when,pw=(pen.font='700 15px "Anek Latin",sans-serif',pen.measureText(label).width)+28,px=clamp(x,pw/2+8,W-pw/2-8);
   const every=W<620?6:3;
-  $('#ticks').innerHTML=air.rows.map(([m])=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:TZ}).format(m),u=X(m);return h%every||u<34||u>W-34||Math.abs(u-px)<pw/2+34?'':`<text class="tick" x="${u.toFixed(1)}" y="${base-7}" text-anchor="middle">${clock(m)}</text>`}).join('');
-  $('#mark').innerHTML=`<path d="M${x} ${y(hi)}V${base-26}" stroke="#fff" stroke-width="2"/>
-    <circle cx="${x}" cy="${y(hi)}" r="4" fill="#fff"/><circle cx="${x}" cy="${y(p)}" r="7" fill="#fff"/><circle cx="${x}" cy="${y(lo)}" r="4" fill="#fff"/>
-    <text x="${tx}" y="${y(hi)+22}" text-anchor="${an}">likely below ${Math.round(hi)}</text>
-    <text class="big" x="${tx}" y="${y(p)+24}" text-anchor="${an}">${Math.round(p)}</text>
-    ${y(lo)+30<base-28?`<text x="${tx}" y="${y(lo)+22}" text-anchor="${an}">likely above ${Math.round(lo)}</text>`:''}
+  $('#ticks').innerHTML=air.rows.map(([m])=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:TZ}).format(m),u=across(m);return h%every||u<34||u>W-34||Math.abs(u-px)<pw/2+34?'':`<text class="tick" x="${u.toFixed(1)}" y="${base-7}" text-anchor="middle">${clock(m)}</text>`}).join('');
+  const dot=(v,r)=>y(v)+r<base-28?`<circle cx="${x}" cy="${y(v)}" r="${r}" fill="#fff"/>`:'';
+  const say=(y,text,big)=>`<text paint-order="stroke"${big?' class="big"':''} x="${x+d*12}" y="${y}" text-anchor="${d<0?'end':'start'}">${text}</text>`;
+  $('#mark').innerHTML=`<path d="M${x} ${y(hi)}V${base-26}" stroke="#fff" stroke-width="2"/>${dot(hi,4)}${dot(p,7)}${dot(lo,4)}
+    ${tight?'':say(a,`likely below ${U}`)+say(b,P,1)+say(c,`likely above ${L}`)}
     <rect x="${px-pw/2}" y="${base-28}" width="${pw}" height="28" rx="3" fill="#fff"/><text class="pill" x="${px}" y="${base-8}" text-anchor="middle">${label}</text>`;
-  const a=sunAt(t),r=clamp(W*.036,24,54),sy=y(hi)+r*.25-Math.sin(a*Math.PI/180)*Math.max(0,y(hi)-r-84),s=$('#sun');
-  s.setAttribute('transform',`translate(${x} ${sy}) scale(${r})`);s.style.display=a>-7?'':'none';
-  hour.setAttribute('aria-valuetext',`${label}: forecast ${Math.round(p)} micrograms per cubic metre, likely between ${Math.round(lo)} and ${Math.round(hi)}`);
+  const alt=sunAt(t),r=clamp(W*.036,24,54),sy=y(hi)+r*.25-Math.sin(alt*Math.PI/180)*Math.max(0,y(hi)-r-84),s=$('#sun');
+  s.setAttribute('transform',`translate(${x} ${sy}) scale(${r})`);s.style.display=alt>-7?'':'none';
+  hour.setAttribute('aria-valuetext',`${when}: forecast ${P} micrograms per cubic metre, likely between ${L} and ${U}`);
 }
 
 /* Start on an hour when the sun is low, and to the right of the name if there is one. */
@@ -512,7 +539,8 @@ function firstHour(){
 
 function show(rows,live){
   const was=cur;air=read(rows);fit();
-  hour.max=rows.length-1;hour.value=firstHour();
+  const kept=chosen&&rows.length?rows.reduce((b,r,i)=>Math.abs(r[0]-chosen)<Math.abs(rows[b][0]-chosen)?i:b,0):-1;
+  hour.max=rows.length-1;hour.value=kept<0||Math.abs(rows[kept][0]-chosen)>36e5?firstHour():kept;
   const to=air,from=was||{grid:to.grid.map(g=>g.map(()=>0)),sky:to.sky},ms=was?900:1500,begin=performance.now();
   cancelAnimationFrame(anim);if(!was){paintSky(to.sky,to.lows);$('#sun').style.display='none'}
   const step=now=>{
@@ -532,17 +560,29 @@ show(saved,false);
 const again=()=>{fit();if(busy){paintSky(cur.sky,air.lows);$('#sun').style.display='none';return}cur={grid:air.grid,sky:air.sky};paintSky(cur.sky,air.lows);paintHills(cur.grid,cur.sky[1]);mark()};
 let wide=innerWidth;const ro=new ResizeObserver(()=>{if(hero.clientWidth!==W||hero.clientHeight!==H)again()});ro.observe(hero);
 document.fonts?.ready.then(()=>{if(Math.abs(base-foot.offsetTop)>1||nameR<h1.children[0].offsetWidth)again()});
-hour.addEventListener('input',mark);
-scrub.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=air.t0+(air.t1-air.t0)*e.clientX/W;let b=0;air.rows.forEach((r,i)=>{if(Math.abs(r[0]-t)<Math.abs(air.rows[b][0]-t))b=i});if(b!==+hour.value){hour.value=b;mark()}});
+const pick=()=>{chosen=air.rows[+hour.value][0];if(!busy)mark()};
+hour.addEventListener('input',pick);
+/* iPhones move a slider only by its handle, which is a thin line here, so follow the finger or mouse directly. */
+const follow=e=>{const t=air.t0+(air.t1-air.t0)*e.clientX/W;let b=0;air.rows.forEach((r,i)=>{if(Math.abs(r[0]-t)<Math.abs(air.rows[b][0]-t))b=i});if(b!==+hour.value){hour.value=b;pick()}};
+let from=0; // a finger has to move sideways first, so that scrolling past the hills does not move the marker
+scrub.addEventListener('pointerdown',e=>from=e.clientX);
+scrub.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||Math.abs(e.clientX-from)>8){from=-99;follow(e)}});
+scrub.addEventListener('click',follow);
 
-const stop=new AbortController();setTimeout(()=>stop.abort(),70000);
-fetch(API,{signal:stop.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-  const rows=(j.forecasts||[]).map(f=>[Date.parse(f.target_time),+f.point,+f.lower,+f.upper]).filter(r=>r.every(Number.isFinite)).sort((a,b)=>a[0]-b[0]);
-  if(rows.length<8)return;
-  show(rows,true);
-  const last=Math.max(...j.forecasts.map(f=>Date.parse(f.issued_at)).filter(Number.isFinite));
-  $('#status').textContent=`Live now: the next ${Math.round((air.t1-air.t0)/36e5)+1} hours, last updated at ${exact(last)} Pune time.`;
-}).catch(()=>{});
+let asked=0;
+function ask(){
+  asked=Date.now();const stop=new AbortController();setTimeout(()=>stop.abort(),70000);
+  fetch(API,{signal:stop.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+    const list=Array.isArray(j.forecasts)?j.forecasts:[];
+    const rows=list.map(f=>[Date.parse(f.target_time),f.point,f.lower,f.upper]).filter(([t,p,l,h])=>t>0&&p>0&&l>0&&h>=p&&p>=l).sort((a,b)=>a[0]-b[0]);
+    if(rows.length<8)return;
+    show(rows,true);
+    const last=Math.max(...list.map(f=>Date.parse(f.issued_at)).filter(Number.isFinite));
+    $('#status').textContent=`Live now: the next ${Math.round((air.t1-air.t0)/36e5)+1} hours${last>0?`, last updated at ${exact(last)} Pune time`:''}.`;
+  }).catch(()=>{});
+}
+ask();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-asked>30*6e4)ask()});
 onScroll();
 }
 </script>
