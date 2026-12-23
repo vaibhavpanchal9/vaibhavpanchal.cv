@@ -63,12 +63,12 @@ main:focus{outline:none}
 section{padding-block:clamp(64px,9vw,132px)}
 
 /* ---------- top bar ---------- */
-.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding-inline:var(--gut);color:#fff;transition:background-color .25s,color .25s}
+.bar{position:absolute;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding-inline:var(--gut);color:#fff}
 .bar .me{font-weight:700;font-stretch:115%;text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .25s}
 .bar ul{display:flex;gap:clamp(14px,2.4vw,34px);margin:0;padding:0;list-style:none}
 .bar li a{display:flex;align-items:center;height:44px;text-decoration:none;box-shadow:inset 0 0 0 transparent;font-weight:500}
 .bar li a:hover,.bar li a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
-.bar.solid{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.bar.solid{position:fixed;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 .bar.solid .me{opacity:1;visibility:visible}
 
 /* ---------- first screen: the hills are the forecast ---------- */
@@ -87,7 +87,7 @@ h1 span{display:block;width:max-content}
 .scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
 .scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
 .scrub input::-moz-range-thumb{width:1px;height:100%;border:0}
-.scrub:has(:focus-visible){outline:3px solid #fff;outline-offset:-8px}
+.scrub:has(:focus-visible)::after{content:"";position:absolute;inset:5px 5px 0;border:3px solid #fff;pointer-events:none} /* the keyboard ring: clear of the name above, and under the hour labels below */
 .foot{position:relative;z-index:4;margin-top:auto;padding:18px var(--gut) clamp(30px,5vh,56px);background:var(--hill);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,7vw,110px);align-items:end}
 .foot .intro{font-size:clamp(20px,1.85vw,26px);line-height:1.38;max-width:35em}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -121,7 +121,7 @@ h1 span{display:block;width:max-content}
 .proj ul+.tools{margin-top:22px}
 .proj figure{margin:0;padding:clamp(32px,4.4vw,76px) var(--gut) clamp(32px,4.4vw,76px) clamp(24px,4.4vw,76px);color:#fff;display:flex;flex-direction:column;justify-content:center}
 .proj figcaption b{display:block;font-size:clamp(23px,2.3vw,33px);line-height:1.15;font-weight:700;font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
-.proj figcaption span{display:block;margin-top:12px;font-size:17px;line-height:1.5;max-width:33em}
+.proj figcaption>span{display:block;margin-top:12px;font-size:17px;line-height:1.5;max-width:33em}
 .f-day{background:var(--day)}.f-dusk{background:var(--dusk)}.f-night{background:var(--night)}
 
 .bars{margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
@@ -225,7 +225,7 @@ footer p{display:flex;align-items:center}
       <p class="acts"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="Vaibhav-Panchal-Resume.pdf">Resume PDF</a></p>
     </div>
     <div class="key">
-      <p><b>The hills are a forecast.</b> They show fine dust in Pune’s air (PM2.5, in µg/m³), hour by hour, from a model I built and run. Move across them to read an hour.</p>
+      <p><b>The hills are a forecast.</b> They show fine dust in Pune’s air (PM2.5, in <span class="nb">µg/m³</span>), hour by hour, from a model I built and run. Move across them to read an hour.</p>
       <p id="status" role="status">This is a saved copy from 22 December 2026.</p>
     </div>
   </div>
@@ -261,7 +261,7 @@ footer p{display:flex;align-items:center}
       <p class="tools">Python, PostgreSQL, FastAPI, scikit-learn, Docker, GitHub Actions</p>
     </div>
     <figure class="f-day">
-      <figcaption><b>A straight-line model beat the fancier ones</b><span>Average error over 48 weeks the models had never seen, in µg/m³. Shorter is better.</span></figcaption>
+      <figcaption><b>A straight-line model beat the fancier ones</b><span>Average error over 48 weeks the models had never seen, in <span class="nb">µg/m³</span>. Shorter is better.</span></figcaption>
       <ol class="bars">
         <li class="win" style="--v:8.91"><span>Ridge regression, the one running</span><span>8.91</span><i></i></li>
         <li style="--v:9.61"><span>“Same as now”, the yardstick</span><span>9.61</span><i></i></li>
@@ -364,7 +364,7 @@ footer p{display:flex;align-items:center}
   <div class="cols">
     <div>
       <h3>Education</h3>
-      <div class="item"><span class="when">Sept&nbsp;2023 to May&nbsp;2027</span><div><b>B.Tech, Electronics and Telecommunication Engineering</b>Vishwakarma Institute of Technology, Pune. CGPA 8.61 out of 10, up to semester 6. Coursework in data structures and algorithms, databases, operating systems, computer networks and AI/ML.</div></div>
+      <div class="item"><span class="when">Sept&nbsp;2023 to May&nbsp;2027</span><div><b>B.Tech, Electronics and Telecommunication Engineering</b>Vishwakarma Institute of Technology, Pune. CGPA 8.61 out of 10, up to semester 6. Coursework in data structures and algorithms, databases, operating systems, computer networks and <span class="nb">AI/ML</span>.</div></div>
     </div>
     <div>
       <h3>Leadership</h3>
@@ -415,7 +415,8 @@ $('#copy').addEventListener('click',async e=>{
 const bar=$('.bar'),links=[...document.querySelectorAll('.bar li a')];
 const onScroll=()=>{
   bar.classList.toggle('solid',scrollY>$('.hero').offsetHeight-64);
-  const seen=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();
+  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-2; // at the very bottom the last section counts: on a tall screen it cannot reach the 40% line
+  const seen=end?links[links.length-1]:links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.4).pop();
   links.forEach(a=>a===seen?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 };
 addEventListener('scroll',onScroll,{passive:true});
@@ -538,10 +539,10 @@ function firstHour(){
 }
 
 function show(rows,live){
-  const was=cur;air=read(rows);fit();
+  const was=cur,k0=k;air=read(rows);fit(); // k0: the scale the old hills were drawn at
   const kept=chosen&&rows.length?rows.reduce((b,r,i)=>Math.abs(r[0]-chosen)<Math.abs(rows[b][0]-chosen)?i:b,0):-1;
   hour.max=rows.length-1;hour.value=kept<0||Math.abs(rows[kept][0]-chosen)>36e5?firstHour():kept;
-  const to=air,from=was||{grid:to.grid.map(g=>g.map(()=>0)),sky:to.sky},ms=was?900:1500,begin=performance.now();
+  const to=air,from=was?{grid:was.grid.map(g=>g.map(v=>v*k0/k)),sky:was.sky}:{grid:to.grid.map(g=>g.map(()=>0)),sky:to.sky},ms=was?900:1500,begin=performance.now();
   cancelAnimationFrame(anim);if(!was){paintSky(to.sky,to.lows);$('#sun').style.display='none'}
   const step=now=>{
     const u=calm?1:clamp((now-begin)/ms,0,1),e=j=>{const v=clamp(u*1.25-j*.125,0,1);return 1-(1-v)**3};
