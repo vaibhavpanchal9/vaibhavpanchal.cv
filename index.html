@@ -37,15 +37,19 @@
   --day:#236e9c;       /* the page's three sky fields: afternoon, dusk, night */
   --dusk:#c2402a;
   --night:#1c2550;
+  --dawn:#7b3566;  /* two more skies, for the next two projects */
+  --haze:#7d5a14;
   --lamp:#ffc27a;
-  --m0:light-dark(#236e9c,#5fa9d6);  /* the same three as small marks, clear on either background */
+  --m0:light-dark(#236e9c,#5fa9d6);  /* the same five as small marks, clear on either background */
   --m1:light-dark(#c2402a,#ee7a5f);
   --m2:light-dark(#1c2550,#93a0e6);
+  --m3:light-dark(#7b3566,#d48bbf);
+  --m4:light-dark(#7d5a14,#d6a44a);
   --faint:light-dark(#7e6b75,#957f8b); /* the tools a chosen project does not use: quiet, but still easy to read */
   --gut:max(20px,5vw,calc((100vw - 1280px)/2));
 }
 @supports not (color:light-dark(#fff,#000)){
-  :root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23;--m0:#236e9c;--m1:#c2402a;--m2:#1c2550;--faint:#7e6b75}
+  :root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23;--m0:#236e9c;--m1:#c2402a;--m2:#1c2550;--m3:#7b3566;--m4:#7d5a14;--faint:#7e6b75}
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -120,8 +124,8 @@ h1 span{display:block;width:max-content}
 .projects>h2,.projects>.lead{margin-inline:var(--gut)}
 .lead{margin-top:14px;color:var(--soft);font-size:19px;max-width:36em}
 .deck{margin-top:clamp(28px,3vw,44px);color:#fff}
-.card{position:relative;overflow:hidden;padding:34px var(--gut) 30px}
-.day{background:var(--day)}.dusk{background:var(--dusk)}.night{background:var(--night)}
+.card{position:relative;overflow:hidden;padding:34px var(--gut) 30px;background:var(--sky)}
+.day{--sky:var(--day)}.dusk{--sky:var(--dusk)}.night{--sky:var(--night)}.dawn{--sky:var(--dawn)}.haze{--sky:var(--haze)}
 .card h3{font-size:clamp(25px,2.05vw,31px);line-height:1.1}
 .card h3 button{all:unset;cursor:pointer}
 .card h3 button:focus-visible{outline:3px solid #fff;outline-offset:6px}
@@ -152,55 +156,64 @@ h1 span{display:block;width:max-content}
 .card .btn:hover{background:var(--lamp);border-color:var(--lamp)}
 .card :focus-visible{outline-color:#fff}
 .poster{display:none}
-@media screen and (min-width:1081px){
-  .projects{padding-top:clamp(36px,6svh,72px)}.deck{margin-top:clamp(24px,3.6svh,44px)} /* so that the heading and the cards fit one laptop window */
-  .stack{padding-top:clamp(56px,10svh,132px)}
-  /* --u is a hundredth of the deck's width, set by the script: text and shapes keep their final size while a card opens */
-  .js .deck>div{--w:18;display:grid;grid-template-columns:var(--cols);height:clamp(590px,100svh - 260px,640px);transition:grid-template-columns .8s var(--ease)}
-  .js .deck>.even{--w:33.34} /* before the first card opens, all three are the same width */
-  .js .card{padding:0}
-  .js .one{font-size:18px}
-  .js .inside figure,.js .say{margin:0;max-width:none}
-  .js .name{position:relative;z-index:2;width:calc(18*var(--u));padding:38px 24px 0 26px}
-  .js .is-open .name{width:calc(31*var(--u));padding-left:44px}
-  .js .is-open .one{font-size:20px}
-  .js .card:first-child.is-open .name{padding-left:min(var(--gut),160px)}
-  .js .card h3 button::after{content:"";position:absolute;inset:0;width:calc(var(--w)*var(--u));height:640px} /* the whole closed card is the button */
-  .js .is-open h3 button::after{display:none}
-  .js .name::after{content:"+";display:grid;place-items:center;width:38px;height:38px;margin-top:18px;padding-bottom:1px;border:2px solid #fff;border-radius:50%;font:400 25px/1 "Anek Latin",sans-serif;transition:background-color .3s,color .3s}
-  .js .card:hover .name::after{background:#fff;color:var(--hill)}
-  .js .is-open .name::after{display:none}
-  .js .inside{position:absolute;inset:0 auto 0 0;width:calc(64*var(--u));display:grid;grid-template-columns:calc(31*var(--u)) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
-  .js .is-open .inside{opacity:1;visibility:visible;transition:opacity .5s .24s}
-  .js .inside figure{grid-area:1/2;align-self:center;padding:32px 44px 32px 38px}
-  .js .inside figure>*{max-width:540px}
-  .js .card:last-child .inside figure{padding-right:min(var(--gut),160px)}
-  .js .say{grid-area:1/1;align-self:end;padding:0 0 30px 44px}
-  .js .card:first-child .say{padding-left:min(var(--gut),160px)}
-  .js .poster{display:block;position:absolute;inset:auto auto 0 0;width:calc(var(--w)*var(--u));padding-left:26px;transition:width .8s var(--ease),transform .8s var(--ease),opacity .45s .14s}
-  .js .is-open .poster{opacity:0;transform:translateY(16%);transition-delay:0s;transition-duration:.35s}
-  .js .card:not(.is-open):hover .poster{transform:translateY(-9px)}
-  .js .is-open{view-transition-name:project}
+@media screen{
+  /* Side by side. The script counts the cards and adds "side" when the window is wide enough for them: 1081px for three, 1281px for five.
+     --u is a hundredth of the deck's width. --o and --s are the shares of the open and of a shut card, --w is how wide a shut card is right now.
+     Texts and shapes keep their final size while a card opens. */
+  .side .projects{padding-top:clamp(36px,6svh,72px)}
+  .side .deck{--read:calc(var(--o)*.4844*var(--u));--in:26px;--side:44px;--edge:min(var(--gut),160px);--least:590px;margin-top:clamp(24px,3.6svh,44px)} /* --read: the column with the words */
+  .side .deck>div{display:grid;grid-template-columns:var(--cols);height:max(clamp(var(--least),100svh - 260px,640px),1075px - 1.16*var(--read));transition:grid-template-columns .8s var(--ease)} /* heading and cards fit one laptop window; a narrower column makes a taller text */
+  .side .card{--col:var(--read);padding:0}
+  .side .card:first-child{--col:calc(var(--read) + var(--edge) - var(--side))} /* its words line up with the heading above, and are as wide as in the other cards */
+  .side .one{font-size:18px}
+  .side .inside figure,.side .say{margin:0;max-width:none}
+  .side .name{position:relative;z-index:2;width:calc(var(--s)*var(--u));padding:38px 24px 0 var(--in)}
+  .side .is-open .name{width:var(--col);padding-left:var(--side)}
+  .side .is-open .one{font-size:20px}
+  .side .card:first-child.is-open .name{padding-left:var(--edge)}
+  .side .card h3 button::after{content:"";position:absolute;inset:0;width:calc(var(--w)*var(--u));height:700px} /* the whole shut card is the button */
+  .side .is-open h3 button::after{display:none}
+  .side .name::after{content:"+";display:grid;place-items:center;width:38px;height:38px;margin-top:18px;padding-bottom:1px;border:2px solid #fff;border-radius:50%;font:400 25px/1 "Anek Latin",sans-serif;transition:background-color .3s,color .3s}
+  .side .card:hover .name::after{background:#fff;color:var(--hill)}
+  .side .is-open .name::after{display:none}
+  .side .inside{position:absolute;inset:0 auto 0 0;width:calc(var(--o)*var(--u));display:grid;grid-template-columns:var(--col) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+  .side .is-open .inside{opacity:1;visibility:visible;transition:opacity .5s .24s}
+  .side .inside figure{grid-area:1/2;align-self:center;padding:32px 44px 32px 38px}
+  .side .inside figure>*{max-width:540px}
+  .side .card:last-child .inside figure{padding-right:var(--edge)}
+  .side .say{grid-area:1/1;align-self:end;padding:0 0 30px var(--side)}
+  .side .card:first-child .say{padding-left:var(--edge)}
+  .side .poster{display:block;position:absolute;inset:auto auto 0 0;width:calc(var(--w)*var(--u));padding-left:var(--in);transition:width .8s var(--ease),transform .8s var(--ease),opacity .45s .14s}
+  .side .is-open .poster{opacity:0;transform:translateY(16%);transition-delay:0s;transition-duration:.35s}
+  .side .card:not(.is-open):hover .poster{transform:translateY(-9px)}
+  .side .is-open{view-transition-name:project}
+  /* four or five cards: the shut ones are narrow */
+  .side .many{--in:calc(var(--s)*var(--u)*.1);--least:600px}
+  .side .many .card:not(.is-open) .name{padding-right:calc(var(--s)*var(--u)*.06)}
+  .side .many .card:not(.is-open) h3{font-size:calc(var(--s)*var(--u)*.118)}
+  .side .many .card:not(.is-open) .one{font-size:15px;line-height:1.36}
+  .side .many .poster .sq{gap:4px;margin-right:var(--in)}
+  .side .many .days{gap:3px;margin-right:var(--in)}
+  .side .many .card:last-child .inside figure{padding-right:var(--side)}
 }
-.pb{margin-left:-26px;padding-bottom:34px}
+.pb{margin-left:calc(var(--in)*-1);padding-bottom:34px}
 .pb i{display:block;height:30px;margin-top:11px;width:calc(var(--v)/13.63*86%);background:#fff;opacity:.42}
 .pb i:first-child{opacity:1}
 .poster .sq{gap:6px;margin-right:26px;max-width:240px}
 .days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:210px;margin-right:20px}
 .days i{background:#5b679f}.days .on{background:#fff}.days .gap{background:none;border:2px solid var(--lamp);border-bottom:0}
-@media screen and (min-width:1440px){.js .deck>div{height:clamp(560px,100svh - 260px,640px)}}
-@media screen and (min-width:1081px) and (max-width:1320px){
-  .js .deck>div{height:calc(1075px - 36vw)} /* narrower columns make taller texts */
-  .js .name{padding-inline:20px}.js .is-open .name,.js .say{padding-left:34px}
-  .js .card:first-child.is-open .name,.js .card:first-child .say{padding-left:min(var(--gut),56px)}
-  .facts{font-size:16px}.facts li{padding-block:8px}.go{column-gap:15px}.go .btn{padding-inline:16px}
-  .js .inside figure{padding:24px 30px}
+@media screen and (min-width:1440px){.side .deck{--least:560px}}
+@media screen and (max-width:1320px){
+  .side .deck{--in:20px;--side:34px;--edge:min(var(--gut),56px)}
+  .side .name{padding-right:20px}
+  .side .facts{font-size:16px}.side .facts li{padding-block:8px}.side .go{column-gap:15px}.side .go .btn{padding-inline:16px}
+  .side .inside figure,.side .card:last-child .inside figure{padding:24px 30px}
 }
 @keyframes lift{from{opacity:0;transform:translateY(12px)}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
 @keyframes rise{from{transform:translateY(105%)}}
-@media(prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
   /* on arrival the names lift and the shapes rise from the ground, one card after the other */
   .js .card:not(.seen) .name>*,.js .card:not(.seen) .name::after,.js .card:not(.seen) figure,.js .card:not(.seen) .go{opacity:0}
   .js .card:not(.seen) .poster{transform:translateY(105%)}
@@ -209,19 +222,20 @@ h1 span{display:block;width:max-content}
   .js .on-show .bars i{transform-origin:0 50%;animation:grow .9s calc(.25s + var(--i,0)*.08s) var(--ease) backwards}
   .js .on-show figure .on,.js .on-show figure .gap{animation:pop .5s calc(.35s + var(--i,0)*.045s) var(--ease) backwards}
 }
-@media screen and (prefers-reduced-motion:no-preference) and (min-width:1081px){
-  .js .is-open .name>*{animation:lift .7s .12s var(--ease) backwards}
+@media screen and (prefers-reduced-motion:no-preference){
+  .side .is-open .name>*{animation:lift .7s .12s var(--ease) backwards}
 }
 
 /* ---------- the stack ---------- */
 .stack{padding-inline:var(--gut);--ease:cubic-bezier(.22,.8,.24,1)}
+@media(min-width:1081px){.stack{padding-top:clamp(56px,10svh,132px)}} /* heading and table fit one laptop window */
 .show{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .show button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;font:600 16px/1 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer}
 html:not(.js) .show{display:none}
 .show button:hover{border-color:var(--ink)}
 .show [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.p0,.p1,.p2{display:block;width:10px;height:10px}
-.p0{background:var(--m0)}.p1{background:var(--m1)}.p2{background:var(--m2)}
+.p0,.p1,.p2,.p3,.p4{display:block;width:10px;height:10px}
+.p0{background:var(--m0)}.p1{background:var(--m1)}.p2{background:var(--m2)}.p3{background:var(--m3)}.p4{background:var(--m4)}
 .tbl{display:grid;grid-template-columns:86px repeat(8,minmax(0,1fr));margin-top:30px;gap:0}
 .row{grid-area:var(--r)/1;align-self:center;color:var(--soft);font-size:16px;font-weight:600}
 .el{grid-area:var(--r)/calc(var(--c) + 1);position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/.82;margin:0 -1px -1px 0;padding:0 8px 9px 12px;text-align:left;font:500 14px/1.15 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;cursor:pointer;transition:background-color .3s,color .3s}
@@ -229,12 +243,11 @@ html:not(.js) .show{display:none}
 .el em{position:absolute;top:11px;right:11px;display:flex;gap:4px}
 .el:hover,.el:focus-visible{z-index:1;border-color:var(--ink)}
 .el.sel{z-index:1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tbl[data-p="0"] .el:not([data-u*="0"],.sel),.tbl[data-p="1"] .el:not([data-u*="1"],.sel),.tbl[data-p="2"] .el:not([data-u*="2"],.sel){color:var(--faint)}
-.tbl[data-p="0"] .el[data-u*="0"]{background:var(--day);border-color:#ffffff59;background-clip:padding-box;color:#fff}
-.tbl[data-p="1"] .el[data-u*="1"]{background:var(--dusk);border-color:#ffffff59;background-clip:padding-box;color:#fff}
-.tbl[data-p="2"] .el[data-u*="2"]{background:var(--night);border-color:#ffffff59;background-clip:padding-box;color:#fff}
-.tbl[data-p="0"] em,.tbl[data-p="1"] em,.tbl[data-p="2"] em{visibility:hidden}
-.tbl[data-p="0"] .sel,.tbl[data-p="1"] .sel,.tbl[data-p="2"] .sel{outline:3px solid var(--lamp);outline-offset:-3px}
+/* one project chosen: its tools take the colour of its card */
+.pick .el:not(.hit,.sel){color:var(--faint)}
+.pick .el.hit{background:var(--sky);border-color:#ffffff59;background-clip:padding-box;color:#fff}
+.pick em{visibility:hidden}
+.pick .el.sel{outline:3px solid var(--lamp);outline-offset:-3px}
 .read{grid-area:1/4/2/9;align-self:center;display:flex;align-items:center;gap:22px;padding:0 30px}
 .read>b{flex:none;width:1.45em;font-size:clamp(48px,5.6vw,80px);line-height:1;font-weight:800;font-stretch:125%;letter-spacing:-.04em;text-align:right}
 .read strong{font-size:21px;line-height:1.2}
@@ -244,18 +257,20 @@ html:not(.js) .show{display:none}
 
 /* ---------- text rises as it is reached ---------- */
 @keyframes dawn{from{transform:translateY(.4em)}}
-@media(prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
   h1 span{animation:dawn 1.5s cubic-bezier(.2,.8,.2,1) backwards} /* the name comes up behind the hills while they grow */
   .intro,.acts,.key p{animation:lift 1s .2s cubic-bezier(.22,.7,.3,1) backwards}
   .acts{animation-delay:.35s}.key p{animation-delay:.45s}.key p+p{animation-delay:.6s}
 }
-.js .r{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.22,.7,.3,1),transform 1s cubic-bezier(.22,.7,.3,1);transition-delay:calc(var(--d,0)*80ms)}
-.js .r.in{opacity:1;transform:none}
-.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em}
-.w>span{display:inline-block;transform:translateY(108%);transition:transform 1.05s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1)}
-.in>.w>span,.in .nb>.w>span{transform:none}
-.about .l{opacity:.5;transition:opacity .5s linear}
-.about .l.lit{opacity:1}
+@media screen{
+  .js .r{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.22,.7,.3,1),transform 1s cubic-bezier(.22,.7,.3,1);transition-delay:calc(var(--d,0)*80ms)}
+  .js .r.in{opacity:1;transform:none}
+  .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em}
+  .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.05s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1)}
+  .in>.w>span,.in .nb>.w>span{transform:none}
+  .about .l{opacity:.5;transition:opacity .5s linear}
+  .about .l.lit{opacity:1}
+}
 
 /* ---------- background ---------- */
 .back{padding-inline:var(--gut);border-top:1px solid var(--line)}
@@ -285,13 +300,16 @@ footer p{display:flex;align-items:center}
   .about,.cols{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:minmax(0,1fr);align-items:start}
 }
+@media screen{
+/* the cards one under the other: the plus opens the facts */
+html:not(.side) .card h3{font-size:clamp(28px,4.4vw,38px)}
+html:not(.side) .card h3 button{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;min-height:44px}
+.js:not(.side) .card h3 button::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-5px 0 0;border:2px solid #fff;border-radius:50%;font:400 27px/1 "Anek Latin",sans-serif;padding-bottom:1px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.js:not(.side) .is-open h3 button::after{transform:rotate(45deg)}
+.js:not(.side) .facts{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),visibility .6s}
+.js:not(.side) .is-open .facts{max-height:var(--h,620px);visibility:visible}
+}
 @media(max-width:1080px){
-  .card h3 button{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;min-height:44px}
-  .js .card h3 button::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-5px 0 0;border:2px solid #fff;border-radius:50%;font:400 27px/1 "Anek Latin",sans-serif;padding-bottom:1px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .js .is-open h3 button::after{transform:rotate(45deg)}
-  .card h3{font-size:clamp(28px,4.4vw,38px)}
-  .js .facts{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),visibility .6s}
-  .js .is-open .facts{max-height:var(--h,620px);visibility:visible}
   .tbl{grid-template-columns:repeat(8,minmax(0,1fr))}
   .row{grid-area:auto/1/auto/-1;margin:20px 0 9px}
   .el{grid-area:auto}
@@ -304,7 +322,7 @@ footer p{display:flex;align-items:center}
   .el{padding:0 3px 7px 8px;font-size:13px;font-stretch:88%}
   .el b{font-size:25px}
   .el em{top:8px;right:7px;gap:3px}
-  .p0,.p1,.p2{width:8px;height:8px}
+  .p0,.p1,.p2,.p3,.p4{width:8px;height:8px}
   .bar{padding-inline:16px;gap:10px}
   .bar .me{display:none}
   .bar ul{width:100%;justify-content:space-between;gap:8px;font-size:16px}
@@ -319,7 +337,7 @@ footer p{display:flex;align-items:center}
 }
 @media(max-width:380px){.el{aspect-ratio:1;padding-left:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.bar,.scrub,.acts,.poster,.show,.read,.js .name::after,.js .card h3 button::after,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.card,.card figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.el{background:none!important;color:#2a1621!important}.js .r,.js .card *,.js .w>span{opacity:1!important;transform:none!important;animation:none!important}.js .facts{max-height:none!important;visibility:visible!important}.about .l{opacity:1}h2,h3{break-after:avoid}.bars i,.sq i.on,.night .sq .on{background:#2a1621}.sq i{border-color:#8a7480}.card figure,.two>div,.cols .item{break-inside:avoid}.mail .btn,footer a{display:none}}
+@media print{.bar,.scrub,.acts,.poster,.show,.read,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.card,.card figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.el{background:none!important;color:#2a1621!important}h2,h3{break-after:avoid}.bars i,.sq i.on,.night .sq .on{background:#2a1621}.sq i{border-color:#8a7480}.card figure,.two>div,.cols .item{break-inside:avoid}.mail .btn,footer a{display:none}}
 </style>
 </head>
 <body>
@@ -366,9 +384,10 @@ footer p{display:flex;align-items:center}
 <!-- ============ Projects ============ -->
 <section class="projects" id="projects">
   <h2>Projects</h2>
-  <p class="lead">Three projects, each with a picture of what I found. Open one to read it.</p>
+  <p class="lead">Each card has a picture of what I found. Open one to read it.</p>
+  <!-- Room for five: the next two cards take the classes dawn and haze, and the script works out the widths. -->
   <div class="deck"><div>
-    <article class="card day" id="pune-aqi" style="--k:0">
+    <article class="card day" id="pune-aqi">
       <div class="name">
         <h3><button type="button" aria-expanded="true" aria-controls="pune-aqi-more">Pune-AQI</button></h3>
         <p class="one">Forecasts Pune’s air a day ahead, every hour, with nobody at the keyboard.</p>
@@ -391,7 +410,7 @@ footer p{display:flex;align-items:center}
         </div>
       </div>
     </article>
-    <article class="card dusk" id="breakrank" style="--k:1">
+    <article class="card dusk" id="breakrank">
       <div class="name">
         <h3><button type="button" aria-expanded="true" aria-controls="breakrank-more">BreakRank</button></h3>
         <p class="one">Shows which breaking changes in a Python library upgrade matter to real code.</p>
@@ -411,7 +430,7 @@ footer p{display:flex;align-items:center}
         </div>
       </div>
     </article>
-    <article class="card night" id="github-issues" style="--k:2">
+    <article class="card night" id="github-issues">
       <div class="name">
         <h3><button type="button" aria-expanded="true" aria-controls="github-issues-more">GitHub Issues to PostgreSQL</button></h3>
         <p class="one">Copies a repository’s issues into a database, then fetches only what changed.</p>
@@ -440,7 +459,7 @@ footer p{display:flex;align-items:center}
   <h2>My stack as a periodic table</h2>
   <p class="lead">The higher an element sits, the more of my projects use it. Pick one to see what for.</p>
   <div class="show" role="group" aria-label="Show the stack of">
-    <button type="button" aria-pressed="true" data-p="">All</button><button type="button" aria-pressed="false" data-p="0"><i class="p0"></i>Pune-AQI</button><button type="button" aria-pressed="false" data-p="1"><i class="p1"></i>BreakRank</button><button type="button" aria-pressed="false" data-p="2"><i class="p2"></i>GitHub Issues</button>
+    <button type="button" aria-pressed="true" data-p="">All</button><button type="button" aria-pressed="false" data-p="0" data-sky="day" data-first="scikit-learn"><i class="p0"></i>Pune-AQI</button><button type="button" aria-pressed="false" data-p="1" data-sky="dusk" data-first="ast"><i class="p1"></i>BreakRank</button><button type="button" aria-pressed="false" data-p="2" data-sky="night" data-first="REST APIs"><i class="p2"></i>GitHub Issues</button>
   </div>
   <div class="tbl" role="toolbar" aria-label="The tools. Arrow keys move between them.">
     <p class="row" style="--r:1">All three</p>
@@ -494,7 +513,7 @@ footer p{display:flex;align-items:center}
 </section>
 </main>
 
-<footer><p>© 2026 Vaibhav Panchal, Pune</p><a href="#top">Back to top</a></footer>
+<footer><p>© Vaibhav Panchal, Pune</p><a href="#top">Back to top</a></footer>
 
 <script>
 {
@@ -510,9 +529,11 @@ $('#copy').addEventListener('click',async e=>{
 });
 
 /* ---------- the project cards ---------- */
-document.documentElement.classList.add('js'); // from here on the cards can fold; without the script they all stay open
-const deck=$('.deck'),row=deck.firstElementChild,cards=[...document.querySelectorAll('.card')],side=matchMedia('(min-width:1081px)');
-for(const c of cards)c.querySelectorAll('figure .bars i,figure .on,figure .gap').forEach((e,i)=>e.style.setProperty('--i',i));
+const root=document.documentElement;root.classList.add('js'); // from here on the cards can fold; without the script they all stay open
+const deck=$('.deck'),row=deck.firstElementChild,cards=[...document.querySelectorAll('.card')],many=cards.length;
+const shut=54/many,open=100-shut*(many-1),side=matchMedia(`(min-width:${781+100*many}px)`); // any number of cards: three shut ones take 18% each, five take 11%
+row.classList.toggle('many',many>3);row.style.setProperty('--s',shut);row.style.setProperty('--o',open);deck.style.setProperty('--o',open);
+cards.forEach((c,i)=>{c.style.setProperty('--k',i);c.querySelectorAll('figure .bars i,figure .on,figure .gap').forEach((e,k)=>e.style.setProperty('--i',k))});
 function fold(c,yes){
   c.classList.toggle('is-open',yes);if(side.matches)c.classList.toggle('on-show',yes);
   const b=c.querySelector('h3 button'),f=c.querySelector('.facts');
@@ -520,7 +541,7 @@ function fold(c,yes){
 }
 function openCard(i){ // side by side, one card is always open and the others make room for it
   cards.forEach((c,j)=>fold(c,j===i));
-  row.classList.remove('even');row.style.setProperty('--cols',cards.map((_,j)=>j===i?'64fr':'18fr').join(' '));
+  row.classList.remove('even');row.style.setProperty('--w',shut);row.style.setProperty('--cols',cards.map((_,j)=>(j===i?open:shut)+'fr').join(' '));
 }
 let mx,my;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
 const moved=e=>e.pointerType==='mouse'&&(e.clientX!==mx||e.clientY!==my); // the mouse itself moved: the page can also move under a resting one, when it scrolls or a card opens
@@ -532,8 +553,9 @@ cards.forEach((c,i)=>{
   c.querySelector('.btn').addEventListener('click',()=>history.replaceState(null,'','#'+c.id)); // so the Back button returns to this card
 });
 const wanted=cards.findIndex(c=>'#'+c.id===location.hash); // the project pages link back to their own card
-function lay(){ // three even cards at first; the first one opens once they have been seen
-  cards.forEach(c=>fold(c,false));row.classList.add('even');row.style.setProperty('--cols','1fr 1fr 1fr');
+function lay(){ // even cards at first; the first one opens once they have been seen
+  root.classList.toggle('side',side.matches);
+  cards.forEach(c=>fold(c,false));row.classList.add('even');row.style.setProperty('--w',100/many);row.style.setProperty('--cols',cards.map(()=>'1fr').join(' '));
   if(wanted>=0)side.matches?openCard(wanted):fold(cards[wanted],true);
   else if(side.matches&&(calm||cards[0].matches('.seen')))openCard(0);
 }
@@ -542,7 +564,7 @@ side.addEventListener('change',lay);lay();
 const came=new IntersectionObserver(l=>l.forEach(({isIntersecting,target:c})=>{
   if(!isIntersecting)return;
   came.unobserve(c);c.classList.add('seen');
-  if(!side.matches)c.classList.add('on-show');else if(c===cards[0])setTimeout(()=>{if(side.matches&&row.matches('.even'))openCard(0)},1150);
+  if(!side.matches)c.classList.add('on-show');else if(c===cards[0])setTimeout(()=>{if(side.matches&&row.matches('.even'))openCard(0)},790+120*many);
 }),{threshold:.2});
 cards.forEach(c=>came.observe(c));
 
@@ -564,9 +586,14 @@ tbl.addEventListener('keydown',v=>{
   const to=v.key==='ArrowRight'?els[i+1]:v.key==='ArrowLeft'?els[i-1]:v.key==='ArrowDown'?near(1):v.key==='ArrowUp'?near(-1):v.key==='Home'?els[0]:v.key==='End'?els.at(-1):0;
   if(to){v.preventDefault();to.focus()}
 });
-const only=p=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===p));tbl.dataset.p=p;if(p)hold(els.find(e=>nameOf(e)===['scikit-learn','ast','REST APIs'][p]))}; // each project starts on the tool that says most about it
-tabs.forEach(b=>b.addEventListener('click',()=>only(b.dataset.p)));
-document.querySelectorAll('.facts [data-p]').forEach(a=>a.addEventListener('click',()=>only(a.dataset.p)));
+function only(b){ // show one project's tools, starting with the one that says most about it
+  const {p,sky,first}=b.dataset;
+  tabs.forEach(x=>x.setAttribute('aria-pressed',x===b));tbl.className=p?'tbl pick '+sky:'tbl';
+  els.forEach(e=>e.classList.toggle('hit',p!==''&&e.dataset.u.includes(p)));
+  if(p)hold(els.find(e=>nameOf(e)===first));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>only(b)));
+document.querySelectorAll('.facts [data-p]').forEach(a=>a.addEventListener('click',()=>only(tabs.find(b=>b.dataset.p===a.dataset.p))));
 
 /* ---------- text rises as it is reached ---------- */
 if(!calm){
@@ -586,7 +613,7 @@ if(!calm){
   };
   addEventListener('scroll',light,{passive:true});light();
   const rise=[...document.querySelectorAll('main .lead,.show,.cols h3,.cols .item,.mail,.contact ul,.tbl .el,.tbl .row,.read')];
-  rise.forEach(e=>{e.classList.add('r');const v=n=>+getComputedStyle(e).getPropertyValue(n);if(e.matches('.el'))e.style.setProperty('--d',v('--c')*.55+(4-v('--r'))*.7)});
+  rise.forEach(e=>{e.classList.add('r');const v=n=>+getComputedStyle(e).getPropertyValue(n);if(e.matches('.el'))e.style.setProperty('--d',v('--c')*.55+Math.max(0,4-v('--r'))*.7)});
   const eye=new IntersectionObserver(l=>l.forEach(({isIntersecting,boundingClientRect:b,target:t})=>{
     if(!isIntersecting&&b.top>0)return;
     eye.unobserve(t);t.classList.add('in');setTimeout(after.get(t)||(()=>t.classList.remove('r','in')),2700);

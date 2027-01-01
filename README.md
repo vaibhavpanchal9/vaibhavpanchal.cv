@@ -5,7 +5,8 @@ The source of my resume website. It is plain HTML with no build step: a push to 
 | To change | Do this |
 |---|---|
 | Text on the home page | Edit `index.html`. Each section starts with a comment such as `Projects` or `Background`. |
-| A project's own page | Edit `pune-aqi.html`, `breakrank.html` or `github-issues.html`. The three share `story.css` and `story.js`. |
+| A project's own page | Edit `pune-aqi.html`, `breakrank.html` or `github-issues.html`. They share `story.css` and `story.js`. |
+| A new project | In `index.html`, copy a card, add a button above the periodic table and mark the tools it uses. Copy a project page, link it from "Next project", and add it to `sitemap.xml`. There is room for five. |
 | The resume PDF | Replace `Vaibhav-Panchal-Resume.pdf` and keep the same file name. |
 | The picture shown when the link is shared | Replace `og.png` (1200 × 630). |
 | The icon in the browser tab | Replace `icon.svg`, `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px). |

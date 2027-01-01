@@ -1,12 +1,12 @@
 /* The three project pages share this file. Colours and type are the same as on index.html. */
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#1b0e16);--ink:light-dark(#2a1621,#f7ecf0);--soft:light-dark(#6b5561,#c4adb8);--line:light-dark(#e2d8dd,#46323d);--link:light-dark(#b53a23,#ff9a7a);--m0:light-dark(#236e9c,#5fa9d6);--m1:light-dark(#c2402a,#ee7a5f);--m2:light-dark(#1c2550,#93a0e6);--on:light-dark(#fff,#1b0e16);--done:light-dark(#c9cee6,#3f4877);--hill:#2a1621;--lamp:#ffc27a;--gut:max(20px,5vw,calc((100vw - 1280px)/2));--ease:cubic-bezier(.22,.8,.24,1)}
-@supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23;--m0:#236e9c;--m1:#c2402a;--m2:#1c2550;--on:#fff;--done:#c9cee6}}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#1b0e16);--ink:light-dark(#2a1621,#f7ecf0);--soft:light-dark(#6b5561,#c4adb8);--line:light-dark(#e2d8dd,#46323d);--link:light-dark(#b53a23,#ff9a7a);--m0:light-dark(#236e9c,#5fa9d6);--m1:light-dark(#c2402a,#ee7a5f);--m2:light-dark(#1c2550,#93a0e6);--m3:light-dark(#7b3566,#d48bbf);--m4:light-dark(#7d5a14,#d6a44a);--on:light-dark(#fff,#1b0e16);--done:light-dark(#c9cee6,#3f4877);--hill:#2a1621;--lamp:#ffc27a;--gut:max(20px,5vw,calc((100vw - 1280px)/2));--ease:cubic-bezier(.22,.8,.24,1)}
+@supports not (color:light-dark(#fff,#000)){:root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23;--m0:#236e9c;--m1:#c2402a;--m2:#1c2550;--m3:#7b3566;--m4:#7d5a14;--on:#fff;--done:#c9cee6}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 /* Where the browser can, the card on the first page grows into this page. Each page switches that on in its own head. */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.45s}
-.day{--f:#236e9c;--mark:var(--m0)}.dusk{--f:#c2402a;--mark:var(--m1)}.night{--f:#1c2550;--mark:var(--m2)} /* one sky field for each project */
+.day{--f:#236e9c;--mark:var(--m0)}.dusk{--f:#c2402a;--mark:var(--m1)}.night{--f:#1c2550;--mark:var(--m2)}.dawn{--f:#7b3566;--mark:var(--m3)}.haze{--f:#7d5a14;--mark:var(--m4)} /* one sky for each project; dawn and haze are for the next two */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
