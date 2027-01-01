@@ -38,10 +38,14 @@
   --dusk:#c2402a;
   --night:#1c2550;
   --lamp:#ffc27a;
+  --m0:light-dark(#236e9c,#5fa9d6);  /* the same three as small marks, clear on either background */
+  --m1:light-dark(#c2402a,#ee7a5f);
+  --m2:light-dark(#1c2550,#93a0e6);
+  --faint:light-dark(#7e6b75,#957f8b); /* the tools a chosen project does not use: quiet, but still easy to read */
   --gut:max(20px,5vw,calc((100vw - 1280px)/2));
 }
 @supports not (color:light-dark(#fff,#000)){
-  :root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23}
+  :root{color-scheme:light;--paper:#fff;--ink:#2a1621;--soft:#6b5561;--line:#e2d8dd;--link:#b53a23;--m0:#236e9c;--m1:#c2402a;--m2:#1c2550;--faint:#7e6b75}
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -108,59 +112,150 @@ h1 span{display:block;width:max-content}
 .about div{font-size:clamp(20px,2.1vw,28px);line-height:1.45;max-width:33em}
 .about p+p{margin-top:1em}
 
-/* ---------- projects ---------- */
-.projects{padding-block:clamp(44px,5vw,72px) clamp(40px,6vw,80px)}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}} /* where the browser can, an open card grows into its own page */
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.45s}
+
+/* ---------- projects: closed, a card shows the shape of the finding; open, it explains it ---------- */
+.projects{padding-block:clamp(44px,5vw,72px) 0;--ease:cubic-bezier(.22,.8,.24,1);--late:.12s}
 .projects>h2,.projects>.lead{margin-inline:var(--gut)}
 .lead{margin-top:14px;color:var(--soft);font-size:19px;max-width:36em}
-.proj{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);margin-top:clamp(36px,5vw,64px)}
-.proj>div{padding:clamp(20px,3.2vw,48px) clamp(28px,5vw,84px) 0 var(--gut)}
-.proj>.more{padding-block:0 clamp(20px,3.2vw,48px)}
-.proj figure{grid-area:1/2/3/3} /* beside both parts of the text; on a small screen it sits between them */
-.lead+.proj{margin-top:clamp(24px,3vw,40px)}
-.proj+.proj{margin-top:clamp(28px,3vw,40px)}
-.one{margin-top:14px;font-size:clamp(19px,1.6vw,22px);line-height:1.4;font-weight:500}
-.meta{margin-top:12px;color:var(--soft)}
-.proj ul{margin:20px 0 0;padding:0;list-style:none}
-.proj li{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
-.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-weight:600}
-.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--link)}
-.tools{color:var(--soft);font-size:16px}
-.proj ul+.tools{margin-top:22px}
-.proj figure{margin:0;padding:clamp(32px,4.4vw,76px) var(--gut) clamp(32px,4.4vw,76px) clamp(24px,4.4vw,76px);color:#fff;display:flex;flex-direction:column;justify-content:center}
-.proj figcaption b{display:block;font-size:clamp(23px,2.3vw,33px);line-height:1.15;font-weight:700;font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
-.proj figcaption>span{display:block;margin-top:12px;font-size:17px;line-height:1.5;max-width:33em}
-.f-day{background:var(--day)}.f-dusk{background:var(--dusk)}.f-night{background:var(--night)}
-
-.bars{margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none}
-.proj .bars li{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:17px}
-.bars i{grid-column:1/-1;display:block;height:16px;width:calc(var(--v)/13.63*100%);background:#fff;opacity:.48}
+.deck{margin-top:clamp(28px,3vw,44px);color:#fff}
+.card{position:relative;overflow:hidden;padding:34px var(--gut) 30px}
+.day{background:var(--day)}.dusk{background:var(--dusk)}.night{background:var(--night)}
+.card h3{font-size:clamp(25px,2.05vw,31px);line-height:1.1}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.one{margin-top:12px;font-size:19px;line-height:1.42;max-width:30em}
+.card figure{margin:26px 0 0;max-width:640px}
+.say{margin-top:24px;max-width:640px}
+.card figcaption b{display:block;font-size:clamp(21px,1.65vw,27px);line-height:1.15;font-weight:700;font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
+.card figcaption>span{display:block;margin-top:10px;font-size:16px;line-height:1.5;max-width:33em}
+.bars{margin:clamp(20px,2vw,30px) 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 12px;font-size:16.5px;line-height:1.45}
+.bars i{grid-column:1/-1;display:block;height:14px;width:calc(var(--v)/13.63*100%);background:#fff;opacity:.48}
 .bars .win{font-weight:700}
 .bars .win i{opacity:1}
-
 .sq{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,.5vw,7px)}
 .sq i{aspect-ratio:1;border:2px solid #ffffffa6}
 .sq i.on{background:#fff;border-color:#fff}
 .two{display:grid;gap:22px;margin-top:clamp(24px,2.6vw,36px)}
 .two p{font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.3}
-.f-night .sq i{border:0;background:#5b679f}
-.f-night .sq .on{background:#fff}
-.f-night .sq .gap{background:none;border:3px solid var(--lamp)}
+.night .sq i{border:0;background:#5b679f}
+.night .sq .on{background:#fff}
+.night .sq .gap{background:none;border:3px solid var(--lamp)}
 .note{margin-top:20px;font-size:16px;line-height:1.45;max-width:34em}
 
-/* ---------- skills ---------- */
-.skills{padding-inline:var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px);border-top:1px solid var(--line)}
-.skills>div{align-self:start;position:sticky;top:104px}
-table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.3}
-thead th{vertical-align:bottom;font-weight:600;font-size:15px;padding:0 4px 12px;text-align:center;width:17%}
-thead td{width:auto}
-thead th,thead td{position:sticky;top:64px;background:var(--paper)} /* the project names stay in view beside the dots */
-tbody th{text-align:left;font-weight:500;padding:9px 8px 9px 0}
-tbody td{text-align:center;padding:9px 4px;font-size:0} /* Yes and No are there for screen readers */
-tbody tr{border-top:1px solid var(--line)}
-tbody .grp th{padding:26px 0 8px;font-weight:700;font-stretch:115%;font-size:19px}
-tbody tr:not(.grp):hover{background:light-dark(#fbf3f0,#2a1822)}
-.yes::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--link);vertical-align:middle}
-.also{margin-top:22px;color:var(--soft)}
+.facts{margin:0;padding:0;list-style:none;font-size:16.5px;line-height:1.45}
+.facts li{padding-block:10px;border-top:1px solid #ffffff52}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:14px;font-weight:600}
+.go a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.card .btn:hover{background:var(--lamp);border-color:var(--lamp)}
+.card :focus-visible{outline-color:#fff}
+.poster{display:none}
+@media screen and (min-width:1081px){
+  .projects{padding-top:clamp(36px,6svh,72px)}.deck{margin-top:clamp(24px,3.6svh,44px)} /* so that the heading and the cards fit one laptop window */
+  .stack{padding-top:clamp(56px,10svh,132px)}
+  /* --u is a hundredth of the deck's width, set by the script: text and shapes keep their final size while a card opens */
+  .js .deck>div{--w:18;display:grid;grid-template-columns:var(--cols);height:clamp(590px,100svh - 260px,640px);transition:grid-template-columns .8s var(--ease)}
+  .js .deck>.even{--w:33.34} /* before the first card opens, all three are the same width */
+  .js .card{padding:0}
+  .js .one{font-size:18px}
+  .js .inside figure,.js .say{margin:0;max-width:none}
+  .js .name{position:relative;z-index:2;width:calc(18*var(--u));padding:38px 24px 0 26px}
+  .js .is-open .name{width:calc(31*var(--u));padding-left:44px}
+  .js .is-open .one{font-size:20px}
+  .js .card:first-child.is-open .name{padding-left:min(var(--gut),160px)}
+  .js .card h3 button::after{content:"";position:absolute;inset:0;width:calc(var(--w)*var(--u));height:640px} /* the whole closed card is the button */
+  .js .is-open h3 button::after{display:none}
+  .js .name::after{content:"+";display:grid;place-items:center;width:38px;height:38px;margin-top:18px;padding-bottom:1px;border:2px solid #fff;border-radius:50%;font:400 25px/1 "Anek Latin",sans-serif;transition:background-color .3s,color .3s}
+  .js .card:hover .name::after{background:#fff;color:var(--hill)}
+  .js .is-open .name::after{display:none}
+  .js .inside{position:absolute;inset:0 auto 0 0;width:calc(64*var(--u));display:grid;grid-template-columns:calc(31*var(--u)) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+  .js .is-open .inside{opacity:1;visibility:visible;transition:opacity .5s .24s}
+  .js .inside figure{grid-area:1/2;align-self:center;padding:32px 44px 32px 38px}
+  .js .inside figure>*{max-width:540px}
+  .js .card:last-child .inside figure{padding-right:min(var(--gut),160px)}
+  .js .say{grid-area:1/1;align-self:end;padding:0 0 30px 44px}
+  .js .card:first-child .say{padding-left:min(var(--gut),160px)}
+  .js .poster{display:block;position:absolute;inset:auto auto 0 0;width:calc(var(--w)*var(--u));padding-left:26px;transition:width .8s var(--ease),transform .8s var(--ease),opacity .45s .14s}
+  .js .is-open .poster{opacity:0;transform:translateY(16%);transition-delay:0s;transition-duration:.35s}
+  .js .card:not(.is-open):hover .poster{transform:translateY(-9px)}
+  .js .is-open{view-transition-name:project}
+}
+.pb{margin-left:-26px;padding-bottom:34px}
+.pb i{display:block;height:30px;margin-top:11px;width:calc(var(--v)/13.63*86%);background:#fff;opacity:.42}
+.pb i:first-child{opacity:1}
+.poster .sq{gap:6px;margin-right:26px;max-width:240px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;height:210px;margin-right:20px}
+.days i{background:#5b679f}.days .on{background:#fff}.days .gap{background:none;border:2px solid var(--lamp);border-bottom:0}
+@media screen and (min-width:1440px){.js .deck>div{height:clamp(560px,100svh - 260px,640px)}}
+@media screen and (min-width:1081px) and (max-width:1320px){
+  .js .deck>div{height:calc(1075px - 36vw)} /* narrower columns make taller texts */
+  .js .name{padding-inline:20px}.js .is-open .name,.js .say{padding-left:34px}
+  .js .card:first-child.is-open .name,.js .card:first-child .say{padding-left:min(var(--gut),56px)}
+  .facts{font-size:16px}.facts li{padding-block:8px}.go{column-gap:15px}.go .btn{padding-inline:16px}
+  .js .inside figure{padding:24px 30px}
+}
+@keyframes lift{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes rise{from{transform:translateY(105%)}}
+@media(prefers-reduced-motion:no-preference){
+  /* on arrival the names lift and the shapes rise from the ground, one card after the other */
+  .js .card:not(.seen) .name>*,.js .card:not(.seen) .name::after,.js .card:not(.seen) figure,.js .card:not(.seen) .go{opacity:0}
+  .js .card:not(.seen) .poster{transform:translateY(105%)}
+  .js .seen .name>*,.js .seen .name::after,.js .seen figure,.js .seen .go{animation:lift .9s calc(var(--k)*var(--late)) var(--ease) backwards}
+  .js .seen .poster{animation:rise 1.1s calc(var(--k)*var(--late)) var(--ease) backwards}
+  .js .on-show .bars i{transform-origin:0 50%;animation:grow .9s calc(.25s + var(--i,0)*.08s) var(--ease) backwards}
+  .js .on-show figure .on,.js .on-show figure .gap{animation:pop .5s calc(.35s + var(--i,0)*.045s) var(--ease) backwards}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:1081px){
+  .js .is-open .name>*{animation:lift .7s .12s var(--ease) backwards}
+}
+
+/* ---------- the stack ---------- */
+.stack{padding-inline:var(--gut);--ease:cubic-bezier(.22,.8,.24,1)}
+.show{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.show button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;font:600 16px/1 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+html:not(.js) .show{display:none}
+.show button:hover{border-color:var(--ink)}
+.show [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.p0,.p1,.p2{display:block;width:10px;height:10px}
+.p0{background:var(--m0)}.p1{background:var(--m1)}.p2{background:var(--m2)}
+.tbl{display:grid;grid-template-columns:86px repeat(8,minmax(0,1fr));margin-top:30px;gap:0}
+.row{grid-area:var(--r)/1;align-self:center;color:var(--soft);font-size:16px;font-weight:600}
+.el{grid-area:var(--r)/calc(var(--c) + 1);position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/.82;margin:0 -1px -1px 0;padding:0 8px 9px 12px;text-align:left;font:500 14px/1.15 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;cursor:pointer;transition:background-color .3s,color .3s}
+.el b{font-size:clamp(27px,2.7vw,39px);line-height:1;font-weight:700;font-stretch:115%;letter-spacing:-.02em}
+.el em{position:absolute;top:11px;right:11px;display:flex;gap:4px}
+.el:hover,.el:focus-visible{z-index:1;border-color:var(--ink)}
+.el.sel{z-index:1;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tbl[data-p="0"] .el:not([data-u*="0"],.sel),.tbl[data-p="1"] .el:not([data-u*="1"],.sel),.tbl[data-p="2"] .el:not([data-u*="2"],.sel){color:var(--faint)}
+.tbl[data-p="0"] .el[data-u*="0"]{background:var(--day);border-color:#ffffff59;background-clip:padding-box;color:#fff}
+.tbl[data-p="1"] .el[data-u*="1"]{background:var(--dusk);border-color:#ffffff59;background-clip:padding-box;color:#fff}
+.tbl[data-p="2"] .el[data-u*="2"]{background:var(--night);border-color:#ffffff59;background-clip:padding-box;color:#fff}
+.tbl[data-p="0"] em,.tbl[data-p="1"] em,.tbl[data-p="2"] em{visibility:hidden}
+.tbl[data-p="0"] .sel,.tbl[data-p="1"] .sel,.tbl[data-p="2"] .sel{outline:3px solid var(--lamp);outline-offset:-3px}
+.read{grid-area:1/4/2/9;align-self:center;display:flex;align-items:center;gap:22px;padding:0 30px}
+.read>b{flex:none;width:1.45em;font-size:clamp(48px,5.6vw,80px);line-height:1;font-weight:800;font-stretch:125%;letter-spacing:-.04em;text-align:right}
+.read strong{font-size:21px;line-height:1.2}
+.read p{font-size:17px;line-height:1.4;max-width:27em}
+.read .in{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;color:var(--soft);font-size:15px;font-weight:600}
+.read .in span{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- text rises as it is reached ---------- */
+@keyframes dawn{from{transform:translateY(.4em)}}
+@media(prefers-reduced-motion:no-preference){
+  h1 span{animation:dawn 1.5s cubic-bezier(.2,.8,.2,1) backwards} /* the name comes up behind the hills while they grow */
+  .intro,.acts,.key p{animation:lift 1s .2s cubic-bezier(.22,.7,.3,1) backwards}
+  .acts{animation-delay:.35s}.key p{animation-delay:.45s}.key p+p{animation-delay:.6s}
+}
+.js .r{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.22,.7,.3,1),transform 1s cubic-bezier(.22,.7,.3,1);transition-delay:calc(var(--d,0)*80ms)}
+.js .r.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.16em;margin-bottom:-.16em}
+.w>span{display:inline-block;transform:translateY(108%);transition:transform 1.05s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1)}
+.in>.w>span,.in .nb>.w>span{transform:none}
+.about .l{opacity:.5;transition:opacity .5s linear}
+.about .l.lit{opacity:1}
 
 /* ---------- background ---------- */
 .back{padding-inline:var(--gut);border-top:1px solid var(--line)}
@@ -169,6 +264,7 @@ tbody tr:not(.grp):hover{background:light-dark(#fbf3f0,#2a1822)}
 .cols .item{padding-block:18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:2px 16px}
 .cols .when{color:var(--soft);line-height:1.45;padding-top:.08em}
 .cols b{font-weight:600;display:block;font-size:18px;line-height:1.4}
+.cols b a{display:inline-block;position:relative}.cols b a::after{content:"";position:absolute;inset:-12px 0} /* at least 44px to tap, with no change to the look */
 
 /* ---------- contact ---------- */
 .contact{position:relative;background:var(--dusk);color:#fff;padding:clamp(64px,8vw,116px) var(--gut) clamp(150px,17vw,230px);overflow:hidden}
@@ -186,16 +282,29 @@ footer p{display:flex;align-items:center}
 
 /* ---------- smaller screens ---------- */
 @media(max-width:900px){
-  .skills,.about,.cols{grid-template-columns:minmax(0,1fr)}
-  .proj{display:block}
+  .about,.cols{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:minmax(0,1fr);align-items:start}
-  .proj>div{padding-right:var(--gut);padding-block:0 22px}
-  .proj>.more{padding-block:8px 0}
-  .proj+.proj{margin-top:64px}
-  .proj figure{padding-inline:var(--gut)}
-  .skills>div{position:static}
 }
+@media(max-width:1080px){
+  .card h3 button{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;min-height:44px}
+  .js .card h3 button::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-5px 0 0;border:2px solid #fff;border-radius:50%;font:400 27px/1 "Anek Latin",sans-serif;padding-bottom:1px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .js .is-open h3 button::after{transform:rotate(45deg)}
+  .card h3{font-size:clamp(28px,4.4vw,38px)}
+  .js .facts{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),visibility .6s}
+  .js .is-open .facts{max-height:var(--h,620px);visibility:visible}
+  .tbl{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .row{grid-area:auto/1/auto/-1;margin:20px 0 9px}
+  .el{grid-area:auto}
+  .read{grid-area:1/1/2/-1;position:sticky;top:64px;z-index:3;min-height:128px;padding:12px 0;gap:16px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .read>b{width:auto;min-width:1.2em;font-size:46px;text-align:left}
+}
+@media(max-width:1080px) and (max-height:520px){.read{position:static}} /* a phone on its side has no room to keep it in view */
+@media(max-width:760px){.tbl{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){
+  .el{padding:0 3px 7px 8px;font-size:13px;font-stretch:88%}
+  .el b{font-size:25px}
+  .el em{top:8px;right:7px;gap:3px}
+  .p0,.p1,.p2{width:8px;height:8px}
   .bar{padding-inline:16px;gap:10px}
   .bar .me{display:none}
   .bar ul{width:100%;justify-content:space-between;gap:8px;font-size:16px}
@@ -206,11 +315,11 @@ footer p{display:flex;align-items:center}
   .acts span{flex-basis:100%;max-width:none;margin-left:0}
   .key{font-size:15.5px}
   .mail>a{font-size:5.8vw}
-  thead th{padding-inline:2px;width:22%}
   .cols .item{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:380px){.el{aspect-ratio:1;padding-left:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.bar,.scrub,.acts,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.proj figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i,.yes{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,h3{break-after:avoid}.bars i,.sq i.on,.f-night .sq .on{background:#2a1621}.sq i{border-color:#8a7480}.proj figure,.two>div,.cols .item,tr{break-inside:avoid}.mail .btn,footer a{display:none}}
+@media print{.bar,.scrub,.acts,.poster,.show,.read,.js .name::after,.js .card h3 button::after,#sky,#hills,.contact svg,.skip{display:none}.hero,.foot,.about,.contact,footer,.card,.card figure{background:none!important;color:#000!important;min-height:0;padding-block:12px}.key{display:none}h1{font-size:48px;margin:0 0 0 var(--gut)}section{padding-block:20px}.sq i,.bars i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.el{background:none!important;color:#2a1621!important}.js .r,.js .card *,.js .w>span{opacity:1!important;transform:none!important;animation:none!important}.js .facts{max-height:none!important;visibility:visible!important}.about .l{opacity:1}h2,h3{break-after:avoid}.bars i,.sq i.on,.night .sq .on{background:#2a1621}.sq i{border-color:#8a7480}.card figure,.two>div,.cols .item{break-inside:avoid}.mail .btn,footer a{display:none}}
 </style>
 </head>
 <body>
@@ -220,7 +329,7 @@ footer p{display:flex;align-items:center}
   <a class="me" href="#top">Vaibhav Panchal</a>
   <ul>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#stack">Stack</a></li>
     <li><a href="#background">Background</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -257,123 +366,92 @@ footer p{display:flex;align-items:center}
 <!-- ============ Projects ============ -->
 <section class="projects" id="projects">
   <h2>Projects</h2>
-  <p class="lead">Three projects, each with a picture of what I found.</p>
-
-  <article class="proj">
-    <div class="top">
-      <h3>Pune-AQI</h3>
-      <p class="one">Forecasts Pune’s air a day ahead, every hour, with nobody at the keyboard.</p>
-    </div>
-    <figure class="f-day">
-      <figcaption><b>A straight-line model beat the fancier ones</b><span>Average error over 48 weeks the models had never seen, in <span class="nb">µg/m³</span>. Shorter is better.</span></figcaption>
-      <ol class="bars">
-        <li class="win" style="--v:8.91"><span>Ridge regression, the one running</span><span>8.91</span><i></i></li>
-        <li style="--v:9.61"><span>“Same as now”, the yardstick</span><span>9.61</span><i></i></li>
-        <li style="--v:9.73"><span>Best gradient boosting</span><span>9.73</span><i></i></li>
-        <li style="--v:11.01"><span>Mean of the last 24 hours</span><span>11.01</span><i></i></li>
-        <li style="--v:13.63"><span>Same hour last week</span><span>13.63</span><i></i></li>
-      </ol>
-    </figure>
-    <div class="more">
-      <p class="meta">October to November 2026, and running live since. Solo project.</p>
-      <ul>
-        <li>Collects hourly PM2.5 from 13 reference-grade stations: 155,000+ readings since February 2025, unattended since 26 October 2026.</li>
-        <li>Stores each forecast before its hour arrives and scores it when the real reading comes in. The running record is public.</li>
-        <li>Runs 180+ automated tests on every code push, 35 of them against a real PostgreSQL database.</li>
-        <li>Still misses sudden spikes. On the morning after Diwali it said 77 and the station read 285.</li>
-      </ul>
-      <p class="links"><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://pune-aqi-api.onrender.com/docs">API</a><a href="https://github.com/vaibhavpanchal9/pune-aqi" aria-label="Code for Pune-AQI">Code</a></p>
-      <p class="tools">Python, PostgreSQL, FastAPI, scikit-learn, Docker, GitHub Actions</p>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="top">
-      <h3>BreakRank</h3>
-      <p class="one">Shows which breaking changes in a Python library upgrade matter to real code.</p>
-    </div>
-    <figure class="f-dusk">
-      <figcaption><b>scikit-learn 1.6.0 changed 59 things. Nine touch names that other packages use.</b><span>Each square is one change and the filled ones are in use. BreakRank puts all nine in the first group.</span></figcaption>
-      <div class="two">
-        <div><p>First group: 24 changes</p><div class="sq" style="--n:12" data-sq=".X.XX.X.........XX..XXX."></div></div>
-        <div><p>The rest: 35 changes</p><div class="sq" style="--n:12" data-sq="..................................."></div></div>
+  <p class="lead">Three projects, each with a picture of what I found. Open one to read it.</p>
+  <div class="deck"><div>
+    <article class="card day" id="pune-aqi" style="--k:0">
+      <div class="name">
+        <h3><button type="button" aria-expanded="true" aria-controls="pune-aqi-more">Pune-AQI</button></h3>
+        <p class="one">Forecasts Pune’s air a day ahead, every hour, with nobody at the keyboard.</p>
       </div>
-    </figure>
-    <div class="more">
-      <p class="meta">August 2026 to now. Final-year project, team of two: I built the data pipeline, the ranking and the command-line fixer; my teammate built the API and the website.</p>
-      <ul>
-        <li>Compared 3,204 releases of 351 popular packages (21,452 API changes) and scanned about 1,500 packages to learn which names real code uses.</li>
-        <li>Set the pass mark before testing a machine-learned ranking. It fell short, so a one-line rule ships. The rule beat ranking by popularity on all 13 test dates, by 2.5 to 4.8 times.</li>
-        <li>Wrote breakrank-fix, an offline tool that finds the lines an upgrade affects and proposes edits as a diff. In 230 calls checked by hand, it named the right function every time.</li>
-      </ul>
-      <p class="links"><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank" aria-label="Code for BreakRank">Code</a></p>
-      <p class="tools">Python, LibCST, griffe, LightGBM, PostgreSQL, SQLite, pytest</p>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="top">
-      <h3>GitHub Issues to PostgreSQL</h3>
-      <p class="one">Copies a repository’s issues into a database, then fetches only what changed.</p>
-    </div>
-    <figure class="f-night">
-      <figcaption><b>The checkpoint had jumped nearly four days ahead</b><span>GitHub had sorted one record by an older time than it showed. My pipeline trusted the time it showed, so the next run would have started too late.</span></figcaption>
-      <div class="two">
-        <div><p>What the next run should fetch</p><div class="sq" style="--n:14" data-sq="......XXXXXXXX"></div></div>
-        <div><p>What the bug would have fetched</p><div class="sq" style="--n:14" data-sq="......ooooXXXX"></div></div>
+      <div class="poster" aria-hidden="true"><div class="pb"><i style="--v:8.91"></i><i style="--v:9.61"></i><i style="--v:9.73"></i><i style="--v:11.01"></i><i style="--v:13.63"></i></div></div>
+      <div class="inside" id="pune-aqi-more">
+        <figure>
+          <figcaption><b>A straight-line model beat the fancier ones</b><span>Average error over 48 weeks the models had never seen, in <span class="nb">µg/m³</span>. Shorter is better.</span></figcaption>
+          <ol class="bars">
+            <li class="win" style="--v:8.91"><span>Ridge regression, the one running</span><span>8.91</span><i></i></li>
+            <li style="--v:9.61"><span>“Same as now”, the yardstick</span><span>9.61</span><i></i></li>
+            <li style="--v:9.73"><span>Best gradient boosting</span><span>9.73</span><i></i></li>
+            <li style="--v:11.01"><span>Mean of the last 24 hours</span><span>11.01</span><i></i></li>
+            <li style="--v:13.63"><span>Same hour last week</span><span>13.63</span><i></i></li>
+          </ol>
+        </figure>
+        <div class="say">
+          <ul class="facts"><li>Collects hourly readings from 13 stations: 155,000+ so far.</li><li>Stores each forecast before its hour arrives, then scores it when the real reading comes in.</li><li>Still misses sudden spikes. On the morning after Diwali it said 77 and the station read 285.</li><li>Built with <a href="#stack" data-p="0">Python, PostgreSQL, scikit-learn, FastAPI and Docker</a></li></ul>
+          <p class="go"><a class="btn" href="pune-aqi.html">Read the full story</a><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://github.com/vaibhavpanchal9/pune-aqi" aria-label="Code for Pune-AQI">Code</a></p>
+        </div>
       </div>
-      <p class="note">A sketch: each block is a day. Dim days were already loaded, and the four in outline would have been missed.</p>
-    </figure>
-    <div class="more">
-      <p class="meta">October 2026.</p>
-      <ul>
-        <li>Loaded 1,810 records in 19 paged requests on the first run. After that it asks only for changes, and running it twice leaves no duplicates.</li>
-        <li>Logs every run, and keeps any record that fails its checks, with the reason, instead of dropping it.</li>
-        <li>One odd log line led me to a bug that was silently skipping data. I redesigned the checkpoint and added a command that checks every record against the source.</li>
-      </ul>
-      <p class="tools">Python, PostgreSQL, SQL, REST APIs, psycopg</p>
-    </div>
-  </article>
+    </article>
+    <article class="card dusk" id="breakrank" style="--k:1">
+      <div class="name">
+        <h3><button type="button" aria-expanded="true" aria-controls="breakrank-more">BreakRank</button></h3>
+        <p class="one">Shows which breaking changes in a Python library upgrade matter to real code.</p>
+      </div>
+      <div class="poster" aria-hidden="true"><div class="sq" style="--n:7" data-sq=".X.XX.X.........XX..XXX...................................."></div></div>
+      <div class="inside" id="breakrank-more">
+        <figure>
+          <figcaption><b>scikit-learn 1.6.0 changed 59 things. Nine touch names that other packages use.</b><span>Each square is one change and the filled ones are in use. BreakRank puts all nine in the first group.</span></figcaption>
+          <div class="two">
+            <div><p>First group: 24 changes</p><div class="sq" style="--n:12" data-sq=".X.XX.X.........XX..XXX."></div></div>
+            <div><p>The rest: 35 changes</p><div class="sq" style="--n:12" data-sq="..................................."></div></div>
+          </div>
+        </figure>
+        <div class="say">
+          <ul class="facts"><li>Compared 3,204 releases of 351 popular packages: 21,452 API changes.</li><li>My machine-learned ranking missed the pass mark I’d set, so a one-line rule ships. It beat popularity on all 13 test dates.</li><li>Team of two. I built the data pipeline, the ranking and the command-line fixer.</li><li>Built with <a href="#stack" data-p="1">Python, griffe, LibCST, LightGBM and PostgreSQL</a></li></ul>
+          <p class="go"><a class="btn" href="breakrank.html">Read the full story</a><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank" aria-label="Code for BreakRank">Code</a></p>
+        </div>
+      </div>
+    </article>
+    <article class="card night" id="github-issues" style="--k:2">
+      <div class="name">
+        <h3><button type="button" aria-expanded="true" aria-controls="github-issues-more">GitHub Issues to PostgreSQL</button></h3>
+        <p class="one">Copies a repository’s issues into a database, then fetches only what changed.</p>
+      </div>
+      <div class="poster" aria-hidden="true"><div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+      <div class="inside" id="github-issues-more">
+        <figure>
+          <figcaption><b>The checkpoint had jumped nearly four days ahead</b><span>GitHub had sorted one record by an older time than it showed. My pipeline trusted the time it showed, so the next run would have started too late.</span></figcaption>
+          <div class="two">
+            <div><p>What the next run should fetch</p><div class="sq" style="--n:14" data-sq="......XXXXXXXX"></div></div>
+            <div><p>What the bug would have fetched</p><div class="sq" style="--n:14" data-sq="......ooooXXXX"></div></div>
+          </div>
+          <p class="note">A sketch: each block is a day. Dim days were already loaded, and the four in outline would have been missed.</p>
+        </figure>
+        <div class="say">
+          <ul class="facts"><li>Loaded 1,810 records in 19 requests on the first run. After that it asks only for changes.</li><li>Keeps any record that fails its checks, with the reason, instead of dropping it.</li><li>One odd log line led me to a bug that was silently skipping data.</li><li>Built with <a href="#stack" data-p="2">Python, SQL, PostgreSQL and REST APIs</a></li></ul>
+          <p class="go"><a class="btn" href="github-issues.html">Read the full story</a></p>
+        </div>
+      </div>
+    </article>
+  </div></div>
 </section>
 
-<!-- ============ Skills ============ -->
-<section class="skills" id="skills">
-  <div>
-    <h2>Skills, and where I used them</h2>
-    <p class="lead">A dot means I used it in that project.</p>
+<!-- ============ Stack ============ -->
+<section class="stack" id="stack">
+  <h2>My stack as a periodic table</h2>
+  <p class="lead">The higher an element sits, the more of my projects use it. Pick one to see what for.</p>
+  <div class="show" role="group" aria-label="Show the stack of">
+    <button type="button" aria-pressed="true" data-p="">All</button><button type="button" aria-pressed="false" data-p="0"><i class="p0"></i>Pune-AQI</button><button type="button" aria-pressed="false" data-p="1"><i class="p1"></i>BreakRank</button><button type="button" aria-pressed="false" data-p="2"><i class="p2"></i>GitHub Issues</button>
   </div>
-  <div>
-    <table>
-      <thead><tr><td></td><th scope="col">Pune-AQI</th><th scope="col">BreakRank</th><th scope="col">GitHub Issues</th></tr></thead>
-      <tbody>
-        <tr class="grp"><th colspan="4" scope="rowgroup">Languages</th></tr>
-        <tr><th scope="row">Python</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">SQL</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">JavaScript</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grp"><th colspan="4" scope="rowgroup">Data and machine learning</th></tr>
-        <tr><th scope="row">PostgreSQL</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">SQLite</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">pandas, NumPy</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">scikit-learn</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">LightGBM</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">Testing on time-based splits</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grp"><th colspan="4" scope="rowgroup">Backend</th></tr>
-        <tr><th scope="row">REST APIs</th><td class="yes">Yes</td><td>No</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">FastAPI</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
-        <tr><th scope="row">Docker</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
-      </tbody>
-      <tbody>
-        <tr class="grp"><th colspan="4" scope="rowgroup">Testing and tooling</th></tr>
-        <tr><th scope="row">pytest</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">GitHub Actions</th><td class="yes">Yes</td><td class="yes">Yes</td><td>No</td></tr>
-        <tr><th scope="row">Code analysis (AST, LibCST, griffe)</th><td>No</td><td class="yes">Yes</td><td>No</td></tr>
-      </tbody>
-    </table>
-    <p class="also">Also Java, C, MySQL, TensorFlow, OpenCV, Next.js, Linux and Git.</p>
+  <div class="tbl" role="toolbar" aria-label="The tools. Arrow keys move between them.">
+    <p class="row" style="--r:1">All three</p>
+    <button type="button" class="el" style="--r:1;--c:1" data-u="012" data-say="Every pipeline, model and tool in these projects is written in it."><b aria-hidden="true">Py</b><span>Python</span><em><i class="p0"></i><i class="p1"></i><i class="p2"></i><span class="vh">, used in Pune-AQI, BreakRank and GitHub Issues</span></em></button><button type="button" class="el" style="--r:1;--c:2" data-u="012" data-say="Tables, loads and checks in all three."><b aria-hidden="true">Sq</b><span>SQL</span><em><i class="p0"></i><i class="p1"></i><i class="p2"></i><span class="vh">, used in Pune-AQI, BreakRank and GitHub Issues</span></em></button><button type="button" class="el" style="--r:1;--c:8" data-u="012" data-say="Holds the readings and forecasts, the package changes, and the issues."><b aria-hidden="true">Pg</b><span>PostgreSQL</span><em><i class="p0"></i><i class="p1"></i><i class="p2"></i><span class="vh">, used in Pune-AQI, BreakRank and GitHub Issues</span></em></button>
+    <p class="row" style="--r:2">Two</p>
+    <button type="button" class="el" style="--r:2;--c:1" data-u="01" data-say="Turns raw readings and package data into features."><b aria-hidden="true">Pd</b><span>pandas</span><em><i class="p0"></i><i class="p1"></i><span class="vh">, used in Pune-AQI and BreakRank</span></em></button><button type="button" class="el" style="--r:2;--c:2" data-u="01" data-say="Runs each hourly forecast from a saved model file, and the ranking tests."><b aria-hidden="true">Np</b><span>NumPy</span><em><i class="p0"></i><i class="p1"></i><span class="vh">, used in Pune-AQI and BreakRank</span></em></button><button type="button" class="el sel" style="--r:2;--c:3" data-u="01" data-say="Trained the model that runs every hour, always tested on weeks it had never seen."><b aria-hidden="true">Sk</b><span>scikit-learn</span><em><i class="p0"></i><i class="p1"></i><span class="vh">, used in Pune-AQI and BreakRank</span></em></button><button type="button" class="el" style="--r:2;--c:6" data-u="02" data-say="Reads the station feed every hour, and pages through GitHub’s issues."><b aria-hidden="true">Ra</b><span>REST APIs</span><em><i class="p0"></i><i class="p2"></i><span class="vh">, used in Pune-AQI and GitHub Issues</span></em></button><button type="button" class="el" style="--r:2;--c:7" data-u="01" data-say="Runs the tests on every push."><b aria-hidden="true">Pt</b><span>pytest</span><em><i class="p0"></i><i class="p1"></i><span class="vh">, used in Pune-AQI and BreakRank</span></em></button><button type="button" class="el" style="--r:2;--c:8" data-u="01" data-say="Runs the forecast job every hour, and the tests on every push."><b aria-hidden="true">Ga</b><span>GitHub Actions</span><em><i class="p0"></i><i class="p1"></i><span class="vh">, used in Pune-AQI and BreakRank</span></em></button>
+    <p class="row" style="--r:3">One</p>
+    <button type="button" class="el" style="--r:3;--c:1" data-u="0" data-say="Draws the forecast page in the browser."><b aria-hidden="true">Js</b><span>JavaScript</span><em><i class="p0"></i><span class="vh">, used in Pune-AQI</span></em></button><button type="button" class="el" style="--r:3;--c:2" data-u="0" data-say="Serves the forecasts at a public address."><b aria-hidden="true">Fa</b><span>FastAPI</span><em><i class="p0"></i><span class="vh">, used in Pune-AQI</span></em></button><button type="button" class="el" style="--r:3;--c:3" data-u="0" data-say="Packs the forecast API so that it runs the same everywhere."><b aria-hidden="true">Dk</b><span>Docker</span><em><i class="p0"></i><span class="vh">, used in Pune-AQI</span></em></button><button type="button" class="el" style="--r:3;--c:4" data-u="1" data-say="Trained a ranking that missed the pass mark I had set, so a one-line rule ships instead."><b aria-hidden="true">Lg</b><span>LightGBM</span><em><i class="p1"></i><span class="vh">, used in BreakRank</span></em></button><button type="button" class="el" style="--r:3;--c:5" data-u="1" data-say="Holds the data inside breakrank-fix, so the tool works offline."><b aria-hidden="true">Sl</b><span>SQLite</span><em><i class="p1"></i><span class="vh">, used in BreakRank</span></em></button><button type="button" class="el" style="--r:3;--c:6" data-u="1" data-say="Scanned about 1,500 packages to see which names real code uses."><b aria-hidden="true">As</b><span>ast</span><em><i class="p1"></i><span class="vh">, used in BreakRank</span></em></button><button type="button" class="el" style="--r:3;--c:7" data-u="1" data-say="Lets breakrank-fix edit a line and leave the rest of the file alone."><b aria-hidden="true">Lc</b><span>LibCST</span><em><i class="p1"></i><span class="vh">, used in BreakRank</span></em></button><button type="button" class="el" style="--r:3;--c:8" data-u="1" data-say="Lists every API change between two versions of a package."><b aria-hidden="true">Gr</b><span>griffe</span><em><i class="p1"></i><span class="vh">, used in BreakRank</span></em></button>
+    <p class="row" style="--r:4">Also</p>
+    <button type="button" class="el" style="--r:4;--c:1" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Ja</b><span>Java</span><em></em></button><button type="button" class="el" style="--r:4;--c:2" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">C</b><span>C</span><em></em></button><button type="button" class="el" style="--r:4;--c:3" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">My</b><span>MySQL</span><em></em></button><button type="button" class="el" style="--r:4;--c:4" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Tf</b><span>TensorFlow</span><em></em></button><button type="button" class="el" style="--r:4;--c:5" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Cv</b><span>OpenCV</span><em></em></button><button type="button" class="el" style="--r:4;--c:6" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Nx</b><span>Next.js</span><em></em></button><button type="button" class="el" style="--r:4;--c:7" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Gi</b><span>Git</span><em></em></button><button type="button" class="el" style="--r:4;--c:8" data-u="" data-say="Also in my toolkit."><b aria-hidden="true">Li</b><span>Linux</span><em></em></button>
+    <div class="read" aria-live="polite"><b aria-hidden="true">Sk</b><div><strong>scikit-learn</strong><p>Trained the model that runs every hour, always tested on weeks it had never seen.</p><p class="in"><span><i class="p0"></i>Pune-AQI</span><span><i class="p1"></i>BreakRank</span></p></div></div>
   </div>
 </section>
 
@@ -421,7 +499,7 @@ footer p{display:flex;align-items:center}
 <script>
 {
 /* ---------- small things ---------- */
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches; // calm: the reader has asked for less motion
 for(const el of document.querySelectorAll('[data-sq]'))el.innerHTML=[...el.dataset.sq].map(c=>`<i class="${{X:'on',o:'gap'}[c]||''}"></i>`).join('');
 
 $('#copy').addEventListener('click',async e=>{
@@ -431,6 +509,92 @@ $('#copy').addEventListener('click',async e=>{
   setTimeout(()=>b.textContent='Copy email',2400);
 });
 
+/* ---------- the project cards ---------- */
+document.documentElement.classList.add('js'); // from here on the cards can fold; without the script they all stay open
+const deck=$('.deck'),row=deck.firstElementChild,cards=[...document.querySelectorAll('.card')],side=matchMedia('(min-width:1081px)');
+for(const c of cards)c.querySelectorAll('figure .bars i,figure .on,figure .gap').forEach((e,i)=>e.style.setProperty('--i',i));
+function fold(c,yes){
+  c.classList.toggle('is-open',yes);if(side.matches)c.classList.toggle('on-show',yes);
+  const b=c.querySelector('h3 button'),f=c.querySelector('.facts');
+  b.setAttribute('aria-expanded',yes);b.setAttribute('aria-disabled',side.matches&&yes);f.style.setProperty('--h',f.scrollHeight+'px');
+}
+function openCard(i){ // side by side, one card is always open and the others make room for it
+  cards.forEach((c,j)=>fold(c,j===i));
+  row.classList.remove('even');row.style.setProperty('--cols',cards.map((_,j)=>j===i?'64fr':'18fr').join(' '));
+}
+let mx,my;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const moved=e=>e.pointerType==='mouse'&&(e.clientX!==mx||e.clientY!==my); // the mouse itself moved: the page can also move under a resting one, when it scrolls or a card opens
+cards.forEach((c,i)=>{
+  let wait=0;
+  c.querySelector('h3 button').addEventListener('click',()=>side.matches?openCard(i):fold(c,!c.classList.contains('is-open')));
+  c.addEventListener('pointermove',e=>{if(!wait&&side.matches&&moved(e)&&!c.classList.contains('is-open'))wait=setTimeout(()=>{wait=0;openCard(i)},170)});
+  c.addEventListener('pointerleave',()=>{clearTimeout(wait);wait=0});
+  c.querySelector('.btn').addEventListener('click',()=>history.replaceState(null,'','#'+c.id)); // so the Back button returns to this card
+});
+const wanted=cards.findIndex(c=>'#'+c.id===location.hash); // the project pages link back to their own card
+function lay(){ // three even cards at first; the first one opens once they have been seen
+  cards.forEach(c=>fold(c,false));row.classList.add('even');row.style.setProperty('--cols','1fr 1fr 1fr');
+  if(wanted>=0)side.matches?openCard(wanted):fold(cards[wanted],true);
+  else if(side.matches&&(calm||cards[0].matches('.seen')))openCard(0);
+}
+const measure=()=>deck.style.setProperty('--u',deck.clientWidth/100+'px');measure();addEventListener('resize',measure);
+side.addEventListener('change',lay);lay();
+const came=new IntersectionObserver(l=>l.forEach(({isIntersecting,target:c})=>{
+  if(!isIntersecting)return;
+  came.unobserve(c);c.classList.add('seen');
+  if(!side.matches)c.classList.add('on-show');else if(c===cards[0])setTimeout(()=>{if(side.matches&&row.matches('.even'))openCard(0)},1150);
+}),{threshold:.2});
+cards.forEach(c=>came.observe(c));
+
+/* ---------- the stack ---------- */
+const tbl=$('.tbl'),key=$('.read'),els=[...document.querySelectorAll('.el')],tabs=[...document.querySelectorAll('.show button')],nameOf=e=>e.querySelector('span').textContent;
+let held=$('.el.sel');
+function tell(e){
+  if(e.matches('.sel'))return;
+  els.forEach(x=>x.classList.toggle('sel',x===e));
+  key.querySelector('b').textContent=e.querySelector('b').textContent;key.querySelector('strong').textContent=nameOf(e);key.querySelector('p').textContent=e.dataset.say;
+  key.querySelector('.in').innerHTML=[...e.dataset.u].map(u=>`<span><i class="p${u}"></i>${tabs[+u+1].textContent}</span>`).join('');
+}
+const hold=e=>{held=e;els.forEach(x=>x.tabIndex=x===e?0:-1);tell(e)};hold(held); // one stop for the Tab key; the arrows do the rest
+els.forEach(e=>{e.addEventListener('click',()=>hold(e));e.addEventListener('focus',()=>hold(e));e.addEventListener('pointermove',v=>{if(moved(v))tell(e)})});
+tbl.addEventListener('pointerleave',()=>tell(held));
+tbl.addEventListener('keydown',v=>{
+  const i=els.indexOf(document.activeElement);if(i<0)return;
+  const at=e=>e.getBoundingClientRect(),me=at(els[i]),near=d=>els.filter(e=>(at(e).top-me.top)*d>4).sort((a,b)=>Math.abs(at(a).top-me.top)-Math.abs(at(b).top-me.top)||Math.abs(at(a).left-me.left)-Math.abs(at(b).left-me.left))[0];
+  const to=v.key==='ArrowRight'?els[i+1]:v.key==='ArrowLeft'?els[i-1]:v.key==='ArrowDown'?near(1):v.key==='ArrowUp'?near(-1):v.key==='Home'?els[0]:v.key==='End'?els.at(-1):0;
+  if(to){v.preventDefault();to.focus()}
+});
+const only=p=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===p));tbl.dataset.p=p;if(p)hold(els.find(e=>nameOf(e)===['scikit-learn','ast','REST APIs'][p]))}; // each project starts on the tool that says most about it
+tabs.forEach(b=>b.addEventListener('click',()=>only(b.dataset.p)));
+document.querySelectorAll('.facts [data-p]').forEach(a=>a.addEventListener('click',()=>only(a.dataset.p)));
+
+/* ---------- text rises as it is reached ---------- */
+if(!calm){
+  const split=(e,make)=>{for(const n of [...e.childNodes])if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>f.append(/\S/.test(t)?make(t):t));n.replaceWith(f)}else if(n.nodeType===1)split(n,make)};
+  const span=(c,t)=>{const x=document.createElement('span');x.className=c;x.textContent=t;return x};
+  const after=new Map(); // when a heading has risen, its words go back to plain text
+  document.querySelectorAll('main h2').forEach(h=>{
+    const was=h.innerHTML;let i=0;h.setAttribute('aria-label',h.textContent);
+    split(h,t=>{const w=span('w',''),x=document.createElement('span');x.textContent=t;x.style.setProperty('--i',i++);w.append(x);return w});
+    after.set(h,()=>{h.innerHTML=was;h.removeAttribute('aria-label')});
+  });
+  const lines=[...document.querySelectorAll('.about p')],plain=lines.map(p=>p.innerHTML);lines.forEach(p=>split(p,t=>span('l',t)));
+  let dim=[...document.querySelectorAll('.about .l')];
+  const light=()=>{
+    dim=dim.filter(w=>{const on=w.getBoundingClientRect().top<innerHeight*.74;if(on)w.classList.add('lit');return !on});
+    if(!dim.length){removeEventListener('scroll',light);setTimeout(()=>lines.forEach((p,i)=>p.innerHTML=plain[i]),700)}
+  };
+  addEventListener('scroll',light,{passive:true});light();
+  const rise=[...document.querySelectorAll('main .lead,.show,.cols h3,.cols .item,.mail,.contact ul,.tbl .el,.tbl .row,.read')];
+  rise.forEach(e=>{e.classList.add('r');const v=n=>+getComputedStyle(e).getPropertyValue(n);if(e.matches('.el'))e.style.setProperty('--d',v('--c')*.55+(4-v('--r'))*.7)});
+  const eye=new IntersectionObserver(l=>l.forEach(({isIntersecting,boundingClientRect:b,target:t})=>{
+    if(!isIntersecting&&b.top>0)return;
+    eye.unobserve(t);t.classList.add('in');setTimeout(after.get(t)||(()=>t.classList.remove('r','in')),2700);
+  }),{rootMargin:'0px 0px -9% 0px'});
+  [...rise,...after.keys()].forEach(e=>eye.observe(e));
+}
+
+/* ---------- top bar ---------- */
 const bar=$('.bar'),links=[...document.querySelectorAll('.bar li a')];
 const onScroll=()=>{
   bar.classList.toggle('solid',scrollY>$('.hero').offsetHeight-64);
@@ -450,7 +614,6 @@ const SAVED={at:'2026-12-22T10:04:32Z',from:'2026-12-22T10:30:00Z',rows:[
   [76.1,56.8,107.7],[77.8,58.1,110.1],[85.2,63.6,120.5],[86.6,64.7,122.5],[80.2,59.9,113.5],[76.1,56.8,107.7]]};
 
 const TZ='Asia/Kolkata',N=160,hero=$('.hero'),h1=$('h1'),foot=$('.foot'),sky=$('#sky'),hills=$('#hills'),hour=$('#hour'),scrub=$('.scrub');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=c=>`rgb(${c.map(Math.round)})`,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const INK=hex('#2a1621');
 const clock=ms=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:TZ}).format(ms);return h===0?'midnight':h===12?'noon':(h%12)+(h<12?' am':' pm')};
@@ -593,7 +756,7 @@ scrub.addEventListener('click',follow);
 
 let asked=0;
 const note=why=>{if(!fresh)$('#status').textContent=`${why} a saved copy from ${date(Date.parse(SAVED.at),{month:'long',year:'numeric'})}.`};
-/* Too few hours to draw. Nearly always the public feed has gone quiet, which happens for days at a time: say that, and say it when my own job is fine. */
+/* Too few hours to draw. Nearly always the public feed has gone quiet, which happens for days at a time: say so only when /status shows that my own job is fine, and otherwise say only what is certain. */
 async function quiet(since){
   if(!(Date.now()-since>6*36e5))return note('The live model has too few hours ahead right now, so this is');
   const job=await fetch(API.replace('forecast','status')).then(r=>r.json()).catch(()=>0),when=`${date(since,{month:'long'})}, ${clock(since)}`;

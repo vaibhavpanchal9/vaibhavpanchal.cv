@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BreakRank, by Vaibhav Panchal</title>
+<meta name="description" content="How we rank the breaking changes of a Python library by how much real code uses them, how I judged the ranking, and where it loses.">
+<link rel="canonical" href="https://vaibhavpanchal.cv/breakrank.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BreakRank, by Vaibhav Panchal">
+<meta property="og:description" content="How we rank the breaking changes of a Python library by how much real code uses them, how I judged the ranking, and where it loses.">
+<meta property="og:url" content="https://vaibhavpanchal.cv/breakrank.html">
+<meta property="og:image" content="https://vaibhavpanchal.cv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaibhav Panchal, above hills at sunrise">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><!-- here, because Chrome sometimes reads story.css too late for it -->
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="dusk">
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="bar" aria-label="Site"><a class="me" href="./">Vaibhav Panchal</a><a href="./#breakrank">All projects</a></nav>
+<header>
+  <div>
+    <h1>BreakRank</h1>
+    <p class="one">Shows which breaking changes in a Python library upgrade matter to real code.</p>
+    <p class="meta">August 2026 to now. Final-year project, team of two.</p>
+    <p class="go"><a href="https://break-rank.vercel.app">Website</a><a href="https://github.com/breakrank-dev/BreakRank">Code</a></p>
+  </div>
+  <div class="shape" aria-hidden="true"><div class="sq" style="--n:9"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</header>
+<main id="main" tabindex="-1">
+  <section>
+    <h2>The question</h2>
+    <div>
+      <p>You update a library. Which of its changes will break your code?</p>
+      <p>A tool called griffe can list every change between two versions: 134 for redis 8.0.0, and 2,296 for one release of sglang. Most of them touch names your code never uses, and nobody reads 134 warnings.</p>
+    </div>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <div>
+      <ol class="steps">
+        <li><h3>Compare</h3><p>Each release is compared with the one before it: 21,452 changes in 3,204 releases of 351 popular packages.</p></li>
+        <li><h3>Scan</h3><p>The code of about 1,500 packages is read, to learn which names real code uses.</p></li>
+        <li><h3>Rank</h3><p>The changes most likely to touch real code go first.</p></li>
+        <li><h3>Fix</h3><p>breakrank-fix finds the lines in your own project that an upgrade affects, and proposes edits as a diff. It works offline and writes nothing unless you ask.</p></li>
+      </ol><p><b>Who did what:</b> I built the data pipeline, the ranking and the command-line fixer. My teammate built the API and the website.</p>
+    </div>
+  </section>
+  <section>
+    <h2>How I judged it</h2>
+    <div>
+      <p>I trained a machine-learned ranking, and wrote the pass mark down before I tested it: it had to win on 6 of 7 test dates, and by a clear margin. It won on 4.</p>
+      <p>So it stayed out, and a one-line rule ships instead: the shorter the path you type to import a name, the higher its changes go.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What I found</h2>
+    <div>
+      <p>The rule beat ranking by popularity on all 13 test dates, scoring 2.4 to 4.2 times as high. The score is PR-AUC: it’s high when the changes in use come first.</p>
+      <figure><figcaption>scikit-learn 1.6.0 changed 59 things. Nine touch names that other packages use.<span>Each square is one change, and the filled ones are in use. All nine are in the first group.</span></figcaption>
+      <p class="lab">First group: 24 changes</p><div class="sq" style="--n:12"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p class="lab">The rest: 35 changes</p><div class="sq" style="--n:12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+    </div>
+  </section>
+  <section>
+    <h2>What reading by hand taught me</h2>
+    <div>
+      <p>Version 0.1 of the fixer rewrote 643 calls in ten projects. I read 200 of them by hand: 30 were unsafe or wrong, and most changed nothing at all. So version 0.2 rewrites far less, and leaves the rest to you with a note.</p>
+      <p class="lab">Version 0.1: 200 rewrites read by hand</p><div class="split" role="img" aria-label="6 correct, 164 changed nothing, 19 unsafe, 11 wrong"><i class="ok" style="--v:6"></i><i class="same" style="--v:164"></i><i class="risk" style="--v:19"></i><i class="bad" style="--v:11"></i></div>
+      <p class="legend"><span><i class="ok"></i>6 correct</span><span><i class="same"></i>164 changed nothing</span><span><i class="risk"></i>19 unsafe</span><span><i class="bad"></i>11 wrong</span></p><p class="lab">Version 0.2: 97 rewrites read by hand</p><div class="split" role="img" aria-label="7 correct, 90 changed nothing, 0 unsafe, 0 wrong"><i class="ok" style="--v:7"></i><i class="same" style="--v:90"></i><i class="risk" style="--v:0"></i><i class="bad" style="--v:0"></i></div>
+      <p class="legend"><span><i class="ok"></i>7 correct</span><span><i class="same"></i>90 changed nothing</span><span><i class="risk"></i>0 unsafe</span><span><i class="bad"></i>0 wrong</span></p>
+      <p style="margin-top:1.4em">Finding the right place was never the problem: in all 230 calls I checked, it had named the right function.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Where it loses</h2>
+    <div>
+      <ul class="list">
+        <li><b>A deep but popular name fools the rule. </b>In cryptography 47.0.0, the change that most packages use comes out near the bottom.</li>
+        <li><b>“Used” is a stand-in for “broken”. </b>The data knows that a package uses a name, not that the change really broke it.</li>
+        <li><b>The fixer can’t tell a decision from a mistake. </b>All seven correct rewrites of version 0.2 are for tqdm 4.68.2, which was taking back a mistake of its own. There, keeping the old behaviour keeps the mistake.</li>
+        <li><b>The final test is still sealed. </b>Releases from 28 July 2026 on are held back for one last evaluation, so there’s no figure on unseen data yet.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Built with</h2>
+    <div>
+      <p>Python, griffe, LibCST, LightGBM, PostgreSQL, SQLite and pytest.</p>
+    </div>
+  </section>
+</main>
+<nav aria-label="Next project"><a class="next night" href="github-issues.html"><span>Next project</span><b>GitHub Issues to PostgreSQL</b></a></nav>
+<footer><span>Vaibhav Panchal, Pune</span><a href="mailto:vaibhavpanchal9990@gmail.com">vaibhavpanchal9990@gmail.com</a><a href="./#breakrank">All projects</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

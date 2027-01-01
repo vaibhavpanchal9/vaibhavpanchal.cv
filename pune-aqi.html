@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pune-AQI, by Vaibhav Panchal</title>
+<meta name="description" content="How I built a live forecast of Pune’s air: how it runs, how I tested it, what I found and where it loses.">
+<link rel="canonical" href="https://vaibhavpanchal.cv/pune-aqi.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pune-AQI, by Vaibhav Panchal">
+<meta property="og:description" content="How I built a live forecast of Pune’s air: how it runs, how I tested it, what I found and where it loses.">
+<meta property="og:url" content="https://vaibhavpanchal.cv/pune-aqi.html">
+<meta property="og:image" content="https://vaibhavpanchal.cv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaibhav Panchal, above hills at sunrise">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><!-- here, because Chrome sometimes reads story.css too late for it -->
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="day">
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="bar" aria-label="Site"><a class="me" href="./">Vaibhav Panchal</a><a href="./#pune-aqi">All projects</a></nav>
+<header>
+  <div>
+    <h1>Pune-AQI</h1>
+    <p class="one">Forecasts Pune’s air a day ahead, every hour, with nobody at the keyboard.</p>
+    <p class="meta">October to November 2026, and running live since. Solo project.</p>
+    <p class="go"><a href="https://vaibhavpanchal9.github.io/pune-aqi/">Live page</a><a href="https://pune-aqi-api.onrender.com/docs">API</a><a href="https://github.com/vaibhavpanchal9/pune-aqi">Code</a></p>
+  </div>
+  <div class="shape" aria-hidden="true"><div class="pb"><i style="--v:8.91"></i><i style="--v:9.61"></i><i style="--v:9.73"></i><i style="--v:11.01"></i><i style="--v:13.63"></i></div></div>
+</header>
+<main id="main" tabindex="-1">
+  <section>
+    <h2>The question</h2>
+    <div>
+      <p>What will the air in Pune be like at this hour tomorrow? I wanted a number with an honest range around it, made again every hour, without me.</p>
+      <p>The number is PM2.5: dust fine enough to reach deep into the lungs, measured in micrograms per cubic metre of air (<span class="nb">µg/m³</span>).</p>
+    </div>
+  </section>
+  <section>
+    <h2>How it runs</h2>
+    <div>
+      <ol class="steps">
+        <li><h3>Collect</h3><p>Every hour a job asks for the last 72 hours of 13 stations and saves what is new. Running it twice changes nothing.</p></li>
+        <li><h3>Forecast</h3><p>Each new reading gives a forecast for the same hour of the next day, with a low and a high. Two stations have one so far.</p></li>
+        <li><h3>Store</h3><p>A forecast is written once, before its hour arrives. A later run can’t change it.</p></li>
+        <li><h3>Score</h3><p>When the real reading comes in, the forecast is scored. The running record is public.</p></li>
+        <li><h3>Show</h3><p>An API reads the database through a role that can only read, and the live page draws the answers.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2>How I tested it</h2>
+    <div>
+      <p>I trained on everything before a date, tested on the next eight weeks, and did that six times. That is 48 weeks: 5,532 hours the model had never seen.</p>
+      <p>The yardstick is the simplest forecast there is: tomorrow will be the same as now. All figures here are for Pashan, the first station.</p>
+      <figure><figcaption>Average error in each test window<span>Mean absolute error in µg/m³, from December 2025 to November 2026. Shorter is better.</span></figcaption><ul class="rows duo" style="--max:16.27">
+        <li><span>11 Dec to 3 Feb</span><b>16.27</b><small>15.98</small><i style="--v:16.27"></i><i style="--v:15.98"></i></li>
+        <li><span>5 Feb to 1 Apr</span><b>9.76</b><small>10.70</small><i style="--v:9.76"></i><i style="--v:10.7"></i></li>
+        <li><span>2 Apr to 27 May</span><b>8.57</b><small>9.84</small><i style="--v:8.57"></i><i style="--v:9.84"></i></li>
+        <li><span>28 May to 22 Jul</span><b>4.73</b><small>5.21</small><i style="--v:4.73"></i><i style="--v:5.21"></i></li>
+        <li><span>23 Jul to 16 Sep</span><b>4.47</b><small>5.29</small><i style="--v:4.47"></i><i style="--v:5.29"></i></li>
+        <li><span>17 Sep to 11 Nov</span><b>9.66</b><small>10.66</small><i style="--v:9.66"></i><i style="--v:10.66"></i></li>
+      </ul><p class="key2"><span><i></i>My model</span><span><i></i>“Same as now”</span></p></figure>
+    </div>
+  </section>
+  <section>
+    <h2>What I found</h2>
+    <div>
+      <p>A straight-line model beat the fancier ones. Its average error was 8.91, against 9.61 for “same as now”: 7.3% better. Gradient boosting scored 9.73. It can’t go above the values it was trained on, and that winter was worse than the months before it.</p>
+      <figure><figcaption>Average error over all 48 weeks<span>Mean absolute error in µg/m³. Shorter is better.</span></figcaption><ul class="rows" style="--max:13.63">
+        <li class=win style="--v:8.91"><span>Ridge regression, the one running</span><span>8.91</span><i></i></li>
+        <li style="--v:9.61"><span>“Same as now”, the yardstick</span><span>9.61</span><i></i></li>
+        <li style="--v:9.73"><span>Best gradient boosting</span><span>9.73</span><i></i></li>
+        <li style="--v:11.01"><span>Mean of the last 24 hours</span><span>11.01</span><i></i></li>
+        <li style="--v:13.63"><span>Same hour last week</span><span>13.63</span><i></i></li>
+      </ul></figure>
+      <p style="margin-top:1.4em">The range holds too. I aimed for eight readings in ten to land inside it, and 81% did.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Where it loses</h2>
+    <div>
+      <p>It can’t see a sudden spike coming. This is the morning after Diwali 2026:</p>
+      <div class="miss" role="img" aria-label="Forecast 77, with a range up to 113. The station read 285."><div class="said">77</div><p>What it said a day earlier, in µg/m³. The outline is its range, up to 113.</p><div class="read">285</div><p>What the station read</p></div>
+      <ul class="list">
+        <li><b>In winter it loses to “same as now”. </b>16.27 against 15.98 in the test window from December to February.</li>
+        <li><b>In very bad air it’s worse than the yardstick. </b>27.47 against 22.99 in the hours that turned out at 90 µg/m³ or more. Those were 4.6% of the test hours, and they’re the ones people care about most.</li>
+        <li><b>Only two of the 13 stations have a forecast. </b>Seven more were tested and didn’t pass, and four were left out for their missing hours.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>What broke, and what I changed</h2>
+    <div>
+      <ul class="list">
+        <li><b>One gap silenced it for a day. </b>The model needs a full week of history, so on its first live day a single hole in the data stopped it. Two smaller models now stand behind it. Together they cover 90.6% of the test hours, up from 73.3%.</li>
+        <li><b>The stations go quiet, sometimes for days. </b>A health check tells “my job broke” from “the source is late”. Each run also looks back 72 hours, so a run that fails is made good by the next one.</li>
+        <li><b>Weather didn’t earn its place. </b>In December 2026 I tested adding weather forecasts, with the rule for keeping them written down first. They didn’t pass, so they stayed out.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Built with</h2>
+    <div>
+      <p>Python, PostgreSQL, pandas, NumPy, scikit-learn, FastAPI, Docker and GitHub Actions. More than 500 automated tests run on every push of code, 49 of them against a real PostgreSQL database.</p>
+    </div>
+  </section>
+</main>
+<nav aria-label="Next project"><a class="next dusk" href="breakrank.html"><span>Next project</span><b>BreakRank</b></a></nav>
+<footer><span>Vaibhav Panchal, Pune</span><a href="mailto:vaibhavpanchal9990@gmail.com">vaibhavpanchal9990@gmail.com</a><a href="./#pune-aqi">All projects</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

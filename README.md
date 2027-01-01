@@ -4,7 +4,8 @@ The source of my resume website. It is plain HTML with no build step: a push to 
 
 | To change | Do this |
 |---|---|
-| Any text | Edit `index.html`. Each section starts with a comment such as `Projects` or `Background`. |
+| Text on the home page | Edit `index.html`. Each section starts with a comment such as `Projects` or `Background`. |
+| A project's own page | Edit `pune-aqi.html`, `breakrank.html` or `github-issues.html`. The three share `story.css` and `story.js`. |
 | The resume PDF | Replace `Vaibhav-Panchal-Resume.pdf` and keep the same file name. |
 | The picture shown when the link is shared | Replace `og.png` (1200 × 630). |
 | The icon in the browser tab | Replace `icon.svg`, `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px). |

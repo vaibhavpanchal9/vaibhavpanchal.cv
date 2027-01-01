@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Issues to PostgreSQL, by Vaibhav Panchal</title>
+<meta name="description" content="A small data pipeline, and the odd log line that led me to a bug that was silently skipping data.">
+<link rel="canonical" href="https://vaibhavpanchal.cv/github-issues.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub Issues to PostgreSQL, by Vaibhav Panchal">
+<meta property="og:description" content="A small data pipeline, and the odd log line that led me to a bug that was silently skipping data.">
+<meta property="og:url" content="https://vaibhavpanchal.cv/github-issues.html">
+<meta property="og:image" content="https://vaibhavpanchal.cv/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vaibhav Panchal, above hills at sunrise">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><!-- here, because Chrome sometimes reads story.css too late for it -->
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="night long">
+<a class="skip" href="#main">Skip to the story</a>
+<nav class="bar" aria-label="Site"><a class="me" href="./">Vaibhav Panchal</a><a href="./#github-issues">All projects</a></nav>
+<header>
+  <div>
+    <h1>GitHub Issues to PostgreSQL</h1>
+    <p class="one">Copies a repository’s issues into a database, then fetches only what changed.</p>
+    <p class="meta">October 2026. The code isn’t public.</p>
+  </div>
+  <div class="shape" aria-hidden="true"><div class="days"><i></i><i></i><i></i><i></i><i></i><i></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+</header>
+<main id="main" tabindex="-1">
+  <section>
+    <h2>What it does</h2>
+    <div>
+      <p>The first run loaded 1,810 records in 19 paged requests. After that it asks GitHub only for what changed since the last run, and running it twice leaves no duplicates.</p>
+      <p>Every run is logged. A record that fails its checks is kept with the reason, not dropped.</p>
+    </div>
+  </section>
+  <section>
+    <h2>The log line that looked wrong</h2>
+    <div>
+      <p>To fetch only what’s new, the pipeline keeps a checkpoint: the time of the newest record it has seen. One line in the log showed a checkpoint nearly four days ahead of where it should have been.</p>
+      <p>GitHub had sorted one record by an older time than it showed. My pipeline trusted the time it showed, so the next run would have started too late, and four days of changes would have been skipped with no error at all.</p>
+      <figure><figcaption>What the bug would have cost<span>A sketch: each block is a day. Pale days were already loaded.</span></figcaption>
+      <p class="lab">What the next run should fetch</p><div class="sq dq" style="--n:14"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="lab">What the bug would have fetched</p><div class="sq dq" style="--n:14"><i></i><i></i><i></i><i></i><i></i><i></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></figure>
+    </div>
+  </section>
+  <section>
+    <h2>What I changed</h2>
+    <div>
+      <ul class="list">
+        <li><b>A new checkpoint. </b>I redesigned it, so that one record with a misleading time can’t push it ahead.</li>
+        <li><b>A second opinion. </b>I added a command that compares the database with GitHub, to catch what a run might miss.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Built with</h2>
+    <div>
+      <p>Python, SQL, PostgreSQL, psycopg and GitHub’s REST API.</p>
+    </div>
+  </section>
+</main>
+<nav aria-label="Next project"><a class="next day" href="pune-aqi.html"><span>Next project</span><b>Pune-AQI</b></a></nav>
+<footer><span>Vaibhav Panchal, Pune</span><a href="mailto:vaibhavpanchal9990@gmail.com">vaibhavpanchal9990@gmail.com</a><a href="./#github-issues">All projects</a></footer>
+<script src="story.js"></script>
+</body>
+</html>
