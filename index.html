@@ -228,7 +228,7 @@ h1 span{display:block;width:max-content}
 
 /* ---------- the stack ---------- */
 .stack{padding-inline:var(--gut);--ease:cubic-bezier(.22,.8,.24,1)}
-@media(min-width:1081px){.stack{padding-top:clamp(56px,10svh,132px)}} /* heading and table fit one laptop window */
+@media screen and (min-width:1081px){.stack{padding-top:clamp(56px,10svh,132px)}} /* heading and table fit one laptop window */
 .show{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .show button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;font:600 16px/1 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer}
 html:not(.js) .show{display:none}
@@ -785,8 +785,10 @@ let asked=0;
 const note=why=>{if(!fresh)$('#status').textContent=`${why} a saved copy from ${date(Date.parse(SAVED.at),{month:'long',year:'numeric'})}.`};
 /* Too few hours to draw. Nearly always the public feed has gone quiet, which happens for days at a time: say so only when /status shows that my own job is fine, and otherwise say only what is certain. */
 async function quiet(since){
+  const job=await fetch(API.replace('forecast','status')).then(r=>r.json()).catch(()=>0);
+  since=since||Date.parse(job?.data?.newest_reading); // after a day of silence no forecast is left, and only /status still knows the last reading
   if(!(Date.now()-since>6*36e5))return note('The live model has too few hours ahead right now, so this is');
-  const job=await fetch(API.replace('forecast','status')).then(r=>r.json()).catch(()=>0),when=`${date(since,{month:'long'})}, ${clock(since)}`;
+  const when=`${date(since,{month:'long'})}, ${clock(since)}`;
   note(job?.pipeline?.hours_since_ok_run<6?`My pipeline is running, but the public feed it reads has sent nothing since ${when}. Until it does, this is`:`No new readings have reached my model since ${when}, so this is`);
 }
 function ask(){
@@ -799,7 +801,7 @@ function ask(){
     show(rows,true);
     const last=Math.max(...list.map(f=>Date.parse(f.issued_at)).filter(Number.isFinite));
     $('#status').textContent=`Live now: the next ${Math.round((air.t1-air.t0)/36e5)+1} hours${last>0?`, last updated at ${exact(last)} Pune time`:''}.`;
-  }).catch(()=>{clearTimeout(slow);note('The live model did not answer, so this is')});
+  }).catch(()=>{clearTimeout(slow);note('The live model did not answer. It runs on a free host that sleeps when nobody uses it, so this is')});
 }
 ask();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-asked>30*6e4)ask()});
